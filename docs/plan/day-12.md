@@ -10,8 +10,8 @@
   - Huỷ/lỗi → về Home, không crash.
 - **Pipeline:** nút Chụp → scanner → path → `PhotoActionPage`.
 - **Test:** thủ công: 3 tờ giấy nghiêng + 1 bảng, so số dòng OCR đúng trước/sau, ghi vào report. Unit: chọn nguồn theo nền tảng.
-- **Code tại:** `app/lib/features/capture/scanner.dart`, `capture_sheet.dart`.
-- **Report:** `report/QS-23.md`
+- **Code tại:** `src/lib/features/capture/scanner.dart`, `capture_sheet.dart`.
+- **Report:** `docs/report/QS-23.md`
 
 ## QS-24 (B) Copy nhanh + chia sẻ
 
@@ -22,6 +22,6 @@
   - `formatNote(Note n, Book? b)`: câu hay → `“text”` + `— Tác giả, Sách, tr. N` (thiếu phần nào bỏ phần đó); bài tập → `Đề:` + `Đáp án:`; loại khác → nội dung + nguồn. Công thức giữ nguyên mã LaTeX.
   - Chi tiết: "Chép kèm nguồn", "Chia sẻ".
 - **Pipeline:** tap → `Clipboard.setData` / `formatNote` → `share_plus`.
-- **Test (`test/share/format_note_test.dart`):** đủ nguồn; thiếu trang/tác giả/sách không để dấu phẩy hay `—` treo; `problem`; `formula`. Widget: nút copy đưa đúng text vào clipboard.
-- **Code tại:** `app/lib/features/share/format_note.dart`, `app/lib/features/library/`.
-- **Report:** `report/QS-24.md`
+- **Test (`tests/share/format_note_test.dart`):** đủ nguồn; thiếu trang/tác giả/sách không để dấu phẩy hay `—` treo; `problem`; `formula`. Widget: nút copy đưa đúng text vào clipboard.
+- **Code tại:** `src/lib/features/share/format_note.dart`, `src/lib/features/library/`.
+- **Report:** `docs/report/QS-24.md`

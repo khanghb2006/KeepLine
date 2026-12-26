@@ -1,0 +1,10 @@
+# Cho analyzer và VS Code hiểu các test nằm ngoài src/.
+name: quoteshelf_tests
+publish_to: 'none'
+environment:
+  sdk: ^3.14.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  quoteshelf:
+    path: ../src

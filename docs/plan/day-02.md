@@ -8,11 +8,11 @@
   - `flutter pub add supabase_flutter google_sign_in`.
   - Chưa đăng nhập → màn đăng nhập có nút "Đăng nhập bằng Google"; đăng nhập rồi → Home. Có nút đăng xuất.
   - Đăng nhập bằng `signInWithIdToken`; phiên được giữ khi mở lại app.
-  - URL và anon key truyền bằng `--dart-define-from-file=env.json` (không commit `env.json`, có `env.example.json`). **Không** đưa `service_role` key vào app.
+  - URL và anon key truyền bằng `--dart-define-from-file=../.env` (không commit `.env`, mẫu là `.env.example`). **Không** đưa `service_role` key vào app.
 - **Pipeline:** Google Sign-In → ID token → Supabase Auth → Home.
 - **Test:** thủ công: đăng nhập, tắt mở app vẫn còn phiên, đăng xuất, huỷ giữa chừng không lỗi. Widget test với auth giả: đúng màn theo trạng thái.
-- **Code tại:** `app/lib/features/auth/`, `app/lib/main.dart`, `app/env.example.json`.
-- **Report:** `report/QS-03.md`
+- **Code tại:** `src/lib/features/auth/`, `src/lib/main.dart`, `.env.example`.
+- **Report:** `docs/report/QS-03.md`
 
 ## QS-04 (B) Danh sách và chi tiết
 
@@ -26,5 +26,5 @@
   - Mất mạng → thông báo + nút Thử lại.
 - **Pipeline:** `NoteRepository` → `StreamBuilder` → `ListView.builder` → `NoteDetailPage(noteId)`.
 - **Test:** widget: rỗng; 1 ghi chú; chạm thấy chi tiết; `problem` hiện đáp án; lỗi mạng hiện Thử lại.
-- **Code tại:** `app/lib/db/notes_repo.dart`, `app/lib/features/library/`, `app/test/library/`.
-- **Report:** `report/QS-04.md`
+- **Code tại:** `src/lib/db/notes_repo.dart`, `src/lib/features/library/`, `tests/library/`.
+- **Report:** `docs/report/QS-04.md`

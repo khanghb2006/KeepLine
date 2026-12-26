@@ -1,6 +1,6 @@
 # PLAN TỔNG — Sổ Câu Hay (QuoteSnap), 16 ngày
 
-Nguồn yêu cầu: [../draft.md](../draft.md). Nhóm: 2 người (**A** = chụp/OCR/AI, **B** = dữ liệu/thư viện/máy chủ). 16 ngày làm việc × 2 ticket = **32 ticket**.
+Nguồn yêu cầu: [../spec/draft.md](../spec/draft.md). Nhóm: 2 người — **A = Khang** (ticket đầu mỗi ngày: chụp/OCR/AI), **B = Cương** (ticket thứ hai: dữ liệu/thư viện/máy chủ). 16 ngày làm việc × 2 ticket = **32 ticket**.
 
 Trạng thái: **QS-01 đã xong** ([report](../report/QS-01.md), còn nợ chạy trên máy Android thật).
 
@@ -45,16 +45,18 @@ Hai con số của Pro là **đề xuất**, chỉnh trong bảng `plan_limits`,
 | Công thức | Markdown + LaTeX, hoá không dùng `\ce{}` | |
 | Giới hạn | Kiểm ở máy chủ, không tin app | |
 
-## Cấu trúc mã nguồn
+## Cấu trúc thư mục
 ```
-d:\QuoteShelf\
-  draft.md, plan\, report\
-  app\lib\core, db, features\{auth,capture,ocr,select,editor,ai,render,library,search,books,share,export,account}
-  supabase\migrations, tests, functions\{ai,delete-account,verify-purchase,play-notify}
+src/            project Flutter: lib/{core,db,features/…}, integration_test/, test_assets/
+tests/          test unit/widget, chia theo module giống src/lib
+supabase/       migrations, tests (SQL), functions  (tạo ở QS-02)
+docs/spec/      yêu cầu            docs/plan/   kế hoạch        docs/report/  report ticket
+.claude/        quyền, rules, agents, skills
+AGENTS.md       quy tắc chung cho agent
 ```
 
 ## Bảng ticket
-| Ngày | A | B |
+| Ngày | A (Khang) | B (Cương) |
 |---|---|---|
 | [1](day-01.md) | QS-01 Khởi tạo project Flutter ✅ | QS-02 Supabase: bảng và phân quyền |
 | [2](day-02.md) | QS-03 Đăng nhập Google | QS-04 Danh sách và chi tiết |
@@ -89,7 +91,7 @@ Nếu hết thời gian đồ án: bỏ QS-29, QS-30 (đổi gói bằng tay) l�
 ## Quy trình mỗi ticket
 1. Làm theo Spec/Pipeline trong file ngày.
 2. Chạy phần **Test**; `flutter analyze` sạch. Test tự động không gọi Gemini hay Play thật.
-3. Viết `report/QS-xx.md` theo [mẫu](../report/TEMPLATE.md).
+3. Viết `docs/report/QS-xx.md` theo [mẫu](../report/TEMPLATE.md).
 4. Commit riêng: `QS-xx : <tên>`.
 
 Lưu ý từ QS-01: import `package:material_ui/material_ui.dart`; thêm gói bằng `flutter pub add`. `drift`, `drift_flutter`, `drift_dev`, `build_runner` không còn dùng → gỡ ở QS-04.

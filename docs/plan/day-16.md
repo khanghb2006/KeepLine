@@ -2,7 +2,7 @@
 
 ## QS-31 (A) Thử ảnh thật, đo chất lượng và chi phí
 
-- **Cần có:** QS-07, QS-17, QS-19, QS-23. Ảnh mẫu trong `app/test_assets/real/`: 20 ảnh chữ, 10 ảnh công thức (in, viết tay; toán, hoá), 10 đề có đáp án chuẩn.
+- **Cần có:** QS-07, QS-17, QS-19, QS-23. Ảnh mẫu trong `src/test_assets/real/`: 20 ảnh chữ, 10 ảnh công thức (in, viết tay; toán, hoá), 10 đề có đáp án chuẩn.
 - **Tài liệu:** https://ai.google.dev/gemini-api/docs/pricing
 - **Spec:**
   - OCR: script in tỉ lệ ký tự sai so với `expected.txt`.
@@ -11,15 +11,15 @@
   - Vá những gì rẻ: thứ tự dòng 2 cột, dòng nhiễu, system prompt.
 - **Pipeline:** ảnh → chạy → so chuẩn → bảng → vá → chạy lại.
 - **Test:** bảng kết quả và chi phí dán vào report.
-- **Code tại:** `app/integration_test/ocr_accuracy_test.dart`, `app/test_assets/real/`.
-- **Report:** `report/QS-31.md`
+- **Code tại:** `src/integration_test/ocr_accuracy_test.dart`, `src/test_assets/real/`.
+- **Report:** `docs/report/QS-31.md`
 
 ## QS-32 (B) Build release + README + chính sách riêng tư
 
 - **Cần có:** QS-01 … QS-30.
 - **Tài liệu:** https://docs.flutter.dev/deployment/android · https://supabase.com/docs/guides/deployment
 - **Spec:**
-  - Tên "Sổ Câu Hay", icon; build `--release` với `env.json` thật; thử OCR trên bản release.
+  - Tên "Sổ Câu Hay", icon; build `--release` với `.env` thật; thử OCR trên bản release.
   - Đẩy migration và function lên project Supabase thật; đặt secrets; đặt cảnh báo ngân sách cho Gemini.
   - Trang chính sách riêng tư: thu gì, gửi gì cho Google, cách xoá tài khoản.
   - `README.md`: cách chạy, test, cấu trúc, triển khai.
@@ -27,4 +27,4 @@
 - **Pipeline:** build → deploy → cài → checklist.
 - **Test:** mọi test pass, `flutter analyze` sạch, APK không chứa khoá Gemini hay `service_role`.
 - **Code tại:** `README.md`, `docs/privacy.md`, `.gitignore`.
-- **Report:** `report/QS-32.md`
+- **Report:** `docs/report/QS-32.md`

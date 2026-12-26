@@ -12,7 +12,7 @@
 - **Pipeline:** lưu → kiểm `storage_used` → cho phép hoặc lỗi `storage_full`.
 - **Test:** (pgTAP, hạ giới hạn xuống vài KB) đầy thì không thêm được; vẫn đọc/xoá được; xoá xong thêm lại được.
 - **Code tại:** `supabase/migrations/`, `supabase/tests/storage_quota_test.sql`.
-- **Report:** `report/QS-27.md`
+- **Report:** `docs/report/QS-27.md`
 
 ## QS-28 (B) Màn tài khoản, nâng cấp, xoá tài khoản
 
@@ -25,5 +25,5 @@
   - "Xoá tài khoản" (Google Play bắt buộc): xác nhận 2 bước → function xoá file, dữ liệu, user. Nhắc người dùng huỷ gói trên Play.
 - **Pipeline:** `profiles` + `ai_usage` + `storage_used` → màn hình.
 - **Test:** widget: hiển thị đúng cho free/pro/đầy bộ nhớ. Xoá tài khoản trên Supabase local: không còn dòng hay file nào của người đó, người khác không bị ảnh hưởng.
-- **Code tại:** `app/lib/features/account/`, `supabase/functions/delete-account/`.
-- **Report:** `report/QS-28.md`
+- **Code tại:** `src/lib/features/account/`, `supabase/functions/delete-account/`.
+- **Report:** `docs/report/QS-28.md`

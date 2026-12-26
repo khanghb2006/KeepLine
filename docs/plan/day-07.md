@@ -12,8 +12,8 @@
   - "Lưu" gọi một hàm SQL `save_note` (sách + ghi chú + tag trong một transaction). Lỗi thì xoá ảnh vừa tải lên và giữ nguyên form.
 - **Pipeline:** ảnh → Storage → `rpc('save_note')` → Home, SnackBar "Đã lưu".
 - **Test:** pgTAP: lỗi giữa chừng không để lại dữ liệu; 2 ghi chú cùng sách → 1 dòng `books`; B không đọc được ảnh của A. Integration: cả luồng với ảnh mẫu.
-- **Code tại:** `app/lib/features/editor/save_form_page.dart`, `app/lib/db/notes_repo.dart`, `supabase/migrations/`, `app/integration_test/full_flow_test.dart`.
-- **Report:** `report/QS-13.md`
+- **Code tại:** `src/lib/features/editor/save_form_page.dart`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`, `src/integration_test/full_flow_test.dart`.
+- **Report:** `docs/report/QS-13.md`
 
 ## QS-14 (B) Hiển thị Markdown + LaTeX
 
@@ -26,6 +26,6 @@
   - Công thức dài cuộn ngang được.
   - Dùng ở màn chi tiết (nội dung và đáp án). Danh sách vẫn để text thường.
 - **Pipeline:** `content` → `RichContent` → màn hình.
-- **Test (`test/render/rich_content_test.dart`):** dựng được phân số, căn, tích phân, chỉ số hoá học (`H_2SO_4`), mũi tên phản ứng có điều kiện (`\xrightarrow{t^\circ}`); LaTeX thiếu ngoặc không ném lỗi; text có ký hiệu `$` đơn lẻ vẫn hiện.
-- **Code tại:** `app/lib/features/render/rich_content.dart`, `app/lib/features/library/note_detail_page.dart`.
-- **Report:** `report/QS-14.md`
+- **Test (`tests/render/rich_content_test.dart`):** dựng được phân số, căn, tích phân, chỉ số hoá học (`H_2SO_4`), mũi tên phản ứng có điều kiện (`\xrightarrow{t^\circ}`); LaTeX thiếu ngoặc không ném lỗi; text có ký hiệu `$` đơn lẻ vẫn hiện.
+- **Code tại:** `src/lib/features/render/rich_content.dart`, `src/lib/features/library/note_detail_page.dart`.
+- **Report:** `docs/report/QS-14.md`

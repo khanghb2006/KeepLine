@@ -17,8 +17,8 @@
   - App: `LlmClient` gọi `functions.invoke('ai')`, timeout 120 giây. Trước lần dùng đầu, báo người dùng: ảnh và nội dung được gửi tới Google.
 - **Pipeline:** app → `functions.invoke` → kiểm đăng nhập + quota → Gemini → `{text, remaining}`.
 - **Test:** (Deno test, giả `fetch`) body đúng; chưa đăng nhập → 401; ảnh quá lớn → từ chối, không gọi Gemini; lỗi Gemini ra đúng mã. Thủ công: một lượt thật.
-- **Code tại:** `supabase/functions/ai/`, `app/lib/features/ai/llm_client.dart`.
-- **Report:** `report/QS-15.md`
+- **Code tại:** `supabase/functions/ai/`, `src/lib/features/ai/llm_client.dart`.
+- **Report:** `docs/report/QS-15.md`
 
 ## QS-16 (B) Giới hạn lượt AI mỗi ngày
 
@@ -33,5 +33,5 @@
   - App hiện "Còn n/5 lượt hôm nay"; hết lượt → hộp thoại mời nâng cấp (màn nâng cấp làm ở QS-28).
 - **Pipeline:** `ai` function → `consume_ai` → Gemini → (lỗi thì `refund_ai`).
 - **Test:** (pgTAP) free được 5, lần 6 bị chặn; pro được 10; hết hạn pro về 5; qua ngày mới reset; người dùng thường không gọi được `consume_ai`/`refund_ai` và không sửa được `ai_usage`.
-- **Code tại:** `supabase/migrations/`, `supabase/tests/quota_test.sql`, `supabase/functions/ai/`, `app/lib/features/ai/quota_badge.dart`.
-- **Report:** `report/QS-16.md`
+- **Code tại:** `supabase/migrations/`, `supabase/tests/quota_test.sql`, `supabase/functions/ai/`, `src/lib/features/ai/quota_badge.dart`.
+- **Report:** `docs/report/QS-16.md`

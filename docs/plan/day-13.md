@@ -10,8 +10,8 @@
   - Màn "Sách": số ghi chú; đổi tên/tác giả; chỉ xoá sách không còn ghi chú.
 - **Pipeline:** chi tiết → Sửa → `updateNote`. Xoá → confirm → `deleteNote` + xoá file.
 - **Test:** pgTAP: xoá ghi chú mất chat, còn tag; xoá sách còn ghi chú bị từ chối. Widget: Hoàn tác giữ nguyên; xoá thật gọi xoá file.
-- **Code tại:** `app/lib/features/library/`, `app/lib/features/editor/`, `app/lib/db/notes_repo.dart`.
-- **Report:** `report/QS-25.md`
+- **Code tại:** `src/lib/features/library/`, `src/lib/features/editor/`, `src/lib/db/notes_repo.dart`.
+- **Report:** `docs/report/QS-25.md`
 
 ## QS-26 (B) Xuất Markdown / CSV
 
@@ -23,6 +23,6 @@
   - CSV: `type,title,content,answer,book,author,page,tags,created_at`, escape đúng RFC 4180, UTF-8 có BOM. Ô bắt đầu bằng `= + - @` thêm `'` phía trước (chống chạy công thức trong Excel).
   - `toMarkdown`, `toCsv` là hàm thuần; ghi file tạm rồi chia sẻ.
 - **Pipeline:** danh sách hiện tại → hàm xuất → file tạm → share.
-- **Test (`test/export/export_test.dart`):** phẩy, ngoặc kép, xuống dòng parse lại đúng (gói `csv`, dev dependency); ô `=1+1` được vô hiệu; `problem` có đáp án; danh sách rỗng → "Không có gì để xuất".
-- **Code tại:** `app/lib/features/export/export.dart`, `app/test/export/export_test.dart`.
-- **Report:** `report/QS-26.md`
+- **Test (`tests/export/export_test.dart`):** phẩy, ngoặc kép, xuống dòng parse lại đúng (gói `csv`, dev dependency); ô `=1+1` được vô hiệu; `problem` có đáp án; danh sách rỗng → "Không có gì để xuất".
+- **Code tại:** `src/lib/features/export/export.dart`, `tests/export/export_test.dart`.
+- **Report:** `docs/report/QS-26.md`

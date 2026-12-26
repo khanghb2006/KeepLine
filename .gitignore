@@ -1,0 +1,23 @@
+# Bí mật
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+
+# Riêng của từng máy
+.claude/settings.local.json
+
+# Supabase
+supabase/.temp/
+
+# Khác
+.DS_Store
+Thumbs.db
+*.log
+
+# Sinh ra khi chạy trong tests/
+.dart_tool/
+.flutter-plugins-dependencies
+tests/build/

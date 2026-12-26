@@ -9,9 +9,9 @@
   - `bool isValidIsbn13(String)`: bắt đầu `978`/`979`, đúng checksum.
   - Không đọc được → "Chụp lại" hoặc nhập tay.
 - **Pipeline:** ảnh → `processImage` → lọc `isValidIsbn13` → trả ISBN về form.
-- **Test (`test/books/isbn_test.dart`):** `9780306406157` hợp lệ; đổi 1 số, 12 số, có chữ → không. Thủ công: quét bìa sau một cuốn sách.
-- **Code tại:** `app/lib/features/books/isbn.dart`, `app/lib/features/editor/save_form_page.dart`.
-- **Report:** `report/QS-21.md`
+- **Test (`tests/books/isbn_test.dart`):** `9780306406157` hợp lệ; đổi 1 số, 12 số, có chữ → không. Thủ công: quét bìa sau một cuốn sách.
+- **Code tại:** `src/lib/features/books/isbn.dart`, `src/lib/features/editor/save_form_page.dart`.
+- **Report:** `docs/report/QS-21.md`
 
 ## QS-22 (B) Tra sách theo ISBN
 
@@ -22,6 +22,6 @@
   - Timeout 8 giây; lỗi → `null`, form hiện "Không tìm thấy, bạn nhập tay nhé".
   - Chỉ gửi ISBN. Điền tên + tác giả, người dùng sửa được.
 - **Pipeline:** ISBN → cache → Open Library → Google Books → form.
-- **Test (`test/books/lookup_test.dart`, `MockClient`):** nguồn 1 ra; nguồn 1 rỗng → nguồn 2; cả hai rỗng, timeout, 500 → `null`; có trong DB → 0 request.
-- **Code tại:** `app/lib/features/books/lookup.dart`, `app/test/books/lookup_test.dart`.
-- **Report:** `report/QS-22.md`
+- **Test (`tests/books/lookup_test.dart`, `MockClient`):** nguồn 1 ra; nguồn 1 rỗng → nguồn 2; cả hai rỗng, timeout, 500 → `null`; có trong DB → 0 request.
+- **Code tại:** `src/lib/features/books/lookup.dart`, `tests/books/lookup_test.dart`.
+- **Report:** `docs/report/QS-22.md`

@@ -21,4 +21,4 @@ Xem [report/QS-01.md](../report/QS-01.md). Còn nợ: chạy `flutter run` trên
 - **Pipeline:** viết migration → `supabase db reset` → `supabase test db`.
 - **Test:** (`supabase/tests/rls_test.sql`, pgTAP) user A không đọc/sửa/xoá được dữ liệu của B; A không gắn tag/tin nhắn vào note của B; A không đổi được `plan`; chưa đăng nhập không đọc được gì; xoá note kéo theo `note_tags`, `messages`.
 - **Code tại:** `supabase/migrations/`, `supabase/tests/`.
-- **Report:** `report/QS-02.md`
+- **Report:** `docs/report/QS-02.md`

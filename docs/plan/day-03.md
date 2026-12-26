@@ -12,8 +12,8 @@
   - Từ chối quyền / lỗi camera → SnackBar, không crash.
 - **Pipeline:** Home → bottom sheet → `pickImage` → `PhotoActionPage(path)`.
 - **Test:** thủ công: chụp OK, chọn thư viện OK, huỷ không lỗi. Widget test: bấm FAB thấy 2 lựa chọn; `PhotoActionPage` có đủ 3 nút.
-- **Code tại:** `app/lib/features/capture/capture_sheet.dart`, `photo_action_page.dart`, `app/ios/Runner/Info.plist`.
-- **Report:** `report/QS-05.md`
+- **Code tại:** `src/lib/features/capture/capture_sheet.dart`, `photo_action_page.dart`, `src/ios/Runner/Info.plist`.
+- **Report:** `docs/report/QS-05.md`
 
 ## QS-06 (B) Tìm kiếm không dấu trên Postgres
 
@@ -26,5 +26,5 @@
   - `-- ponytail: quét toàn bộ ghi chú của một người; thêm cột đã bỏ dấu + index pg_trgm khi chậm`.
 - **Pipeline:** query → `rpc('search_notes')` → danh sách.
 - **Test:** (pgTAP) "nghi luan" và "nghị" ra "Nghị luận xã hội"; "duong di" ra "Đường đi"; chữ chỉ có trong `answer` vẫn ra; "100%" không lỗi; không thấy ghi chú của người khác.
-- **Code tại:** `supabase/migrations/`, `supabase/tests/search_test.sql`, `app/lib/db/notes_repo.dart`.
-- **Report:** `report/QS-06.md`
+- **Code tại:** `supabase/migrations/`, `supabase/tests/search_test.sql`, `src/lib/db/notes_repo.dart`.
+- **Report:** `docs/report/QS-06.md`

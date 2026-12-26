@@ -11,9 +11,9 @@
   - Lưu `type = problem` qua form QS-13 → mở màn chi tiết, có nút **Hỏi trợ lý** (QS-18).
   - Spinner, Huỷ, lỗi: dùng lại cách của QS-17.
 - **Pipeline:** ảnh → `LlmClient` → `parseSolution` → xem/sửa → `NoteDraft{content: đề, answer: đáp án}` → lưu.
-- **Test (`test/ai/parse_solution_test.dart`):** đủ 2 thẻ; thiếu thẻ; thẻ không đóng; có LaTeX chứa `<`, `>`. Widget: lưu xong chi tiết hiện đủ đề + đáp án.
-- **Code tại:** `app/lib/features/ai/solve.dart`, `solve_page.dart`.
-- **Report:** `report/QS-19.md`
+- **Test (`tests/ai/parse_solution_test.dart`):** đủ 2 thẻ; thiếu thẻ; thẻ không đóng; có LaTeX chứa `<`, `>`. Widget: lưu xong chi tiết hiện đủ đề + đáp án.
+- **Code tại:** `src/lib/features/ai/solve.dart`, `solve_page.dart`.
+- **Report:** `docs/report/QS-19.md`
 
 ## QS-20 (B) Lưu câu trả lời từ chat
 
@@ -25,5 +25,5 @@
   - Làm đáp án: ghi chú gốc thành `problem`, `answer` = câu trả lời; đã có đáp án thì hỏi "Thay / Nối thêm / Huỷ".
 - **Pipeline:** message → menu → form QS-13 hoặc `updateNote`.
 - **Test:** unit: nối thêm giữ đáp án cũ; tìm kiếm thấy đáp án mới. Widget: lưu thành ghi chú mới → Home tăng 1; thay đáp án có xác nhận.
-- **Code tại:** `app/lib/features/ai/chat_page.dart`, `app/lib/db/notes_repo.dart`, `app/test/ai/save_reply_test.dart`.
-- **Report:** `report/QS-20.md`
+- **Code tại:** `src/lib/features/ai/chat_page.dart`, `src/lib/db/notes_repo.dart`, `tests/ai/save_reply_test.dart`.
+- **Report:** `docs/report/QS-20.md`

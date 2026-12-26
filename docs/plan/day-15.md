@@ -11,8 +11,8 @@
   - Có "Khôi phục giao dịch"; xử lý huỷ, đang chờ, lỗi.
 - **Pipeline:** mua → `purchaseStream` → gửi token → máy chủ xác nhận → `completePurchase` → tải lại `profiles`.
 - **Test:** thủ công bằng tài khoản license tester: mua, huỷ giữa chừng, khôi phục. Widget: các trạng thái hiện đúng.
-- **Code tại:** `app/lib/features/account/billing.dart`, `app/android/app/build.gradle.kts`.
-- **Report:** `report/QS-29.md`
+- **Code tại:** `src/lib/features/account/billing.dart`, `src/android/src/build.gradle.kts`.
+- **Report:** `docs/report/QS-29.md`
 
 ## QS-30 (B) Máy chủ xác minh giao dịch
 
@@ -25,4 +25,4 @@
 - **Pipeline:** token → Play API → cập nhật `profiles`.
 - **Test:** (Deno, giả Play API) token hợp lệ → pro; hết hạn/giả → giữ free; token đã dùng ở tài khoản khác bị từ chối; thông báo không xác thực bị bỏ.
 - **Code tại:** `supabase/functions/verify-purchase/`, `supabase/functions/play-notify/`, `supabase/migrations/`.
-- **Report:** `report/QS-30.md`
+- **Report:** `docs/report/QS-30.md`

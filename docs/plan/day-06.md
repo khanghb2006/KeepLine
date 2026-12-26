@@ -12,13 +12,13 @@
   - "Tiếp" → QS-13; tắt khi text rỗng.
   - Màn này nhận `String` ban đầu (không phụ thuộc OCR) để QS-17, QS-19, QS-25 dùng lại.
 - **Pipeline:** `OcrLine[]` → `joinLines` → `EditContentPage(initialText)` → text cuối.
-- **Test (`test/editor/join_lines_test.dart`):**
+- **Test (`tests/editor/join_lines_test.dart`):**
   1. `["Học", "tập suốt đời"]` → `"Học tập suốt đời"`.
   2. `["bất-", "tận"]` → `"bấttận"`.
   3. `["Xong rồi.", "Câu mới"]` → xuống dòng.
   4. Rỗng → `""`.
-- **Code tại:** `app/lib/features/editor/edit_content_page.dart`, `join_lines.dart`.
-- **Report:** `report/QS-11.md`
+- **Code tại:** `src/lib/features/editor/edit_content_page.dart`, `join_lines.dart`.
+- **Report:** `docs/report/QS-11.md`
 
 ## QS-12 (B) Lọc theo loại / tag / sách / tác giả
 
@@ -29,5 +29,5 @@
   - Mở rộng `search_notes` với tham số lọc (mặc định rỗng), kết hợp được với từ khoá.
 - **Pipeline:** filter state ở Home → `searchNotes(q, type, tagIds, bookId, author)` → `rpc`.
 - **Test:** (pgTAP) lọc loại; tag A; tag A+B; sách; tác giả; tag + từ khoá; không có kết quả.
-- **Code tại:** `app/lib/features/search/filter_sheet.dart`, `supabase/migrations/`, `supabase/tests/filter_test.sql`.
-- **Report:** `report/QS-12.md`
+- **Code tại:** `src/lib/features/search/filter_sheet.dart`, `supabase/migrations/`, `supabase/tests/filter_test.sql`.
+- **Report:** `docs/report/QS-12.md`

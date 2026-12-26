@@ -12,8 +12,8 @@
   - Kết quả: `List<OcrLine>` đã chọn, giữ thứ tự → QS-11.
 - **Pipeline:** `OcrLine[]` → `selected: Set<int>` → tap/drag → hit-test → "Tiếp".
 - **Test:** unit `imageRectToScreen` (ảnh 1000×2000 trong khung 500×500); unit hit-test trong/ngoài; widget: 3 dòng được chọn sẵn → chạm dòng 2 → "Tiếp" trả dòng 1 và 3.
-- **Code tại:** `app/lib/features/select/select_page.dart`, `geometry.dart`, `app/test/select/geometry_test.dart`.
-- **Report:** `report/QS-09.md`
+- **Code tại:** `src/lib/features/select/select_page.dart`, `geometry.dart`, `tests/select/geometry_test.dart`.
+- **Report:** `docs/report/QS-09.md`
 
 ## QS-10 (B) Tag
 
@@ -25,5 +25,5 @@
   - Người dùng mới có sẵn: "động lực", "tình yêu", "nghị luận", "toán", "hoá" (tạo trong trigger của QS-02).
 - **Pipeline:** `watchTags()` → chips → `onChanged(Set<int>)` → `setNoteTags`.
 - **Test:** pgTAP: "Động lực" và "động lực" không tạo hai tag. Widget: tag mới được chọn; chọn 2 chip trả 2 id.
-- **Code tại:** `app/lib/features/library/tag_picker.dart`, `app/lib/db/notes_repo.dart`, `supabase/migrations/`.
-- **Report:** `report/QS-10.md`
+- **Code tại:** `src/lib/features/library/tag_picker.dart`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`.
+- **Report:** `docs/report/QS-10.md`

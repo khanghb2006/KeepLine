@@ -12,8 +12,8 @@
   - Lỗi → thông báo theo loại lỗi của `LlmClient` + nút Thử lại; hết lượt → hộp thoại nâng cấp.
 - **Pipeline:** ảnh → `LlmClient` → Markdown → xem trước/sửa → `NoteDraft` → lưu.
 - **Test:** widget test với `LlmClient` giả: kết quả hiện ở xem trước; lỗi `quota`, `busy` hiện đúng thông báo; Huỷ không chuyển màn. Thủ công: 3 ảnh (toán in, hoá, chữ viết tay trên bảng), dán kết quả vào report.
-- **Code tại:** `app/lib/features/ai/transcribe.dart`, `app/lib/features/editor/edit_content_page.dart`.
-- **Report:** `report/QS-17.md`
+- **Code tại:** `src/lib/features/ai/transcribe.dart`, `src/lib/features/editor/edit_content_page.dart`.
+- **Report:** `docs/report/QS-17.md`
 
 ## QS-18 (B) Chat với trợ lý
 
@@ -27,5 +27,5 @@
   - Trả lời dựng bằng `RichContent`; đang chờ thì khoá nút gửi; có "Xoá cuộc trò chuyện".
 - **Pipeline:** câu hỏi → function → ghi chú + lịch sử → Gemini → lưu 2 message → app cập nhật.
 - **Test:** (Deno) request có ghi chú và lịch sử đúng thứ tự; `noteId` của người khác bị từ chối và không tốn lượt; Gemini lỗi → không lưu, hoàn lượt. Widget: lỗi thì câu hỏi còn trong ô nhập.
-- **Code tại:** `app/lib/features/ai/chat_page.dart`, `supabase/functions/ai/`.
-- **Report:** `report/QS-18.md`
+- **Code tại:** `src/lib/features/ai/chat_page.dart`, `supabase/functions/ai/`.
+- **Report:** `docs/report/QS-18.md`
