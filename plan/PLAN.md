@@ -1,71 +1,95 @@
-# PLAN TỔNG — Sổ Câu Hay (QuoteSnap), 2 tuần
+# PLAN TỔNG — Sổ Câu Hay (QuoteSnap), 16 ngày
 
-Nguồn yêu cầu: [../draft.md](../draft.md). Nhóm: 2 người (**A** = luồng chụp/OCR/lưu, **B** = dữ liệu/thư viện/tìm kiếm). 10 ngày làm việc × 2 ticket (mỗi người 1 ticket/ngày) = **20 ticket, QS-01 … QS-20**.
+Nguồn yêu cầu: [../draft.md](../draft.md). Nhóm: 2 người (**A** = chụp/OCR/AI, **B** = dữ liệu/thư viện/máy chủ). 16 ngày làm việc × 2 ticket = **32 ticket**.
 
-## Mục tiêu cuối tuần 2
-App Flutter chạy được trên Android (iOS nếu có máy Mac): chụp/chọn ảnh → OCR → mặc định lấy toàn bộ trang (chạm để bỏ/chọn dòng) → sửa text → gắn nguồn (có quét ISBN) và tag → lưu offline → tìm (kể cả không dấu), lọc, copy 1 chạm. Có xuất Markdown/CSV.
+Trạng thái: **QS-01 đã xong** ([report](../report/QS-01.md), còn nợ chạy trên máy Android thật).
+
+Mốc: **hết ngày 7** dùng được luồng lấy chữ; **hết ngày 10** đủ tính năng AI (demo đồ án được); ngày 11–13 hoàn thiện; ngày 14–16 gói trả phí và phát hành.
+
+## Công cụ (đã chốt)
+| Phần | Công cụ |
+|---|---|
+| App | Flutter (Android trước) |
+| Đăng nhập, database, lưu ảnh, máy chủ | Supabase (Auth, Postgres, Storage, Edge Functions) |
+| AI | Gemini `gemini-3.8-flash`, gọi **chỉ từ Edge Function** |
+| OCR chữ | ML Kit trên máy |
+| Thanh toán | Google Play Billing |
+
+```
+App Flutter ──> Supabase Auth / Postgres (RLS) / Storage
+      └──────> Edge Function "ai" ──> Gemini
+```
+
+## Gói dịch vụ
+| | Miễn phí | Pro (125.000đ/tháng) |
+|---|---|---|
+| Lượt AI mỗi ngày | 5 | 10 |
+| Dung lượng | 0.5 GB | 5 GB |
+
+Hai con số của Pro là **đề xuất**, chỉnh trong bảng `plan_limits`, không cần sửa code.
+
+## Chi phí cần biết
+- Supabase gói miễn phí chỉ có khoảng 500 MB database và 1 GB file **cho cả dự án**, tức chưa đủ 0.5 GB cho quá vài người. Khi có người dùng thật phải lên gói Pro ($25/tháng, kiểm tra hạn mức hiện tại).
+- Gemini từ 1/1/2027: $1.50 / $7.50 mỗi 1M token vào/ra. Ước tính thô ~$0.01 mỗi lượt có ảnh: một người free dùng hết lượt ~$1.5/tháng; một người pro ~$3/tháng. QS-31 đo lại.
+- Gói miễn phí của Gemini cho phép Google dùng nội dung để cải thiện sản phẩm → người dùng thật thì bật trả phí.
 
 ## Quyết định thiết kế (lười có chủ đích)
-| Chủ đề | Quyết định | Lý do / khi nào nâng cấp |
+| Chủ đề | Quyết định | Khi nào nâng cấp |
 |---|---|---|
-| State | `StreamBuilder` + `setState`, không dùng lib state | App nhỏ. Nâng cấp Riverpod khi có >10 màn hình chia sẻ state |
-| Điều hướng | `Navigator.push` có sẵn | Không cần go_router |
-| Tìm kiếm | `LIKE` trên cột `text_no_accent`, **không dùng FTS5** (khác draft) | Vài nghìn câu vẫn tức thì. Nâng lên FTS5 khi >10k câu hoặc chậm |
-| OCR | ML Kit on-device, 1 bước | Cloud Vision/LLM chỉ thêm khi QS-19 cho thấy sai nhiều |
-| Công thức toán/hoá | Bỏ (đã chốt) | Chỉ lưu text |
-| Chọn dòng | Mặc định chọn **tất cả**; chạm/quẹt để bỏ hoặc chọn lại | Đã chốt trong draft |
-
-## Cắt khỏi 2 tuần này (làm sau)
-Tạo ảnh trích dẫn, gợi ý tag bằng AI, đồng bộ đa thiết bị/tài khoản, widget "Câu hay mỗi ngày", xuất sang Notion, chụp nhiều trang gộp một ghi chú, cloud OCR dự phòng.
+| State, điều hướng | `setState`/`StreamBuilder`, `Navigator.push` | Riverpod khi state chia sẻ nhiều |
+| Offline | Không. Chỉ OCR chạy được khi mất mạng | Thêm cache khi người dùng cần |
+| Dữ liệu | Một bảng `notes` có cột `type` | |
+| Tìm kiếm | `unaccent` trong Postgres | Index `pg_trgm` khi chậm |
+| Trợ lý | Chat theo một ghi chú, không tool | Tìm trong thư viện khi cần |
+| Streaming | Không | Khi người dùng thấy chờ lâu |
+| Công thức | Markdown + LaTeX, hoá không dùng `\ce{}` | |
+| Giới hạn | Kiểm ở máy chủ, không tin app | |
 
 ## Cấu trúc mã nguồn
 ```
 d:\QuoteShelf\
-  draft.md
-  plan\PLAN.md, day-01.md … day-10.md
-  report\QS-xx.md          ← viết sau khi xong mỗi ticket (mẫu: report\TEMPLATE.md)
-  app\                     ← Flutter project
-    pubspec.yaml
-    lib\main.dart
-    lib\core\vi_text.dart              (bỏ dấu tiếng Việt)
-    lib\db\database.dart               (drift: bảng + truy vấn)
-    lib\features\capture\              (chọn/chụp ảnh)
-    lib\features\ocr\                  (ML Kit → danh sách dòng + bbox)
-    lib\features\select\               (màn chọn dòng)
-    lib\features\editor\               (sửa text + form nguồn/tag)
-    lib\features\library\              (danh sách, chi tiết, sửa/xoá)
-    lib\features\search\               (tìm + lọc)
-    lib\features\books\                (ISBN + tra sách)
-    lib\features\export\               (Markdown/CSV)
-    test\                              (cùng tên file với lib)
-    test_assets\                       (ảnh mẫu cho test OCR)
+  draft.md, plan\, report\
+  app\lib\core, db, features\{auth,capture,ocr,select,editor,ai,render,library,search,books,share,export,account}
+  supabase\migrations, tests, functions\{ai,delete-account,verify-purchase,play-notify}
 ```
 
 ## Bảng ticket
-
 | Ngày | A | B |
 |---|---|---|
-| [1](day-01.md) | QS-01 Khởi tạo project | QS-02 Database + truy vấn |
-| [2](day-02.md) | QS-03 Chụp / chọn ảnh | QS-04 Danh sách + chi tiết câu |
-| [3](day-03.md) | QS-05 OCR ra dòng + bbox | QS-06 Bỏ dấu + tìm kiếm (logic) |
-| [4](day-04.md) | QS-07 Màn chọn dòng | QS-08 Màn tìm kiếm |
-| [5](day-05.md) | QS-09 Màn sửa text | QS-10 Tag |
-| [6](day-06.md) | QS-11 Form nguồn + lưu end-to-end | QS-12 Lọc theo tag/sách/tác giả |
-| [7](day-07.md) | QS-13 Quét ISBN | QS-14 Tra sách theo ISBN |
-| [8](day-08.md) | QS-15 Copy nhanh + chia sẻ | QS-16 Sửa/xoá câu, quản lý sách |
-| [9](day-09.md) | QS-17 Cắt/nắn ảnh trước OCR | QS-18 Xuất Markdown/CSV |
-| [10](day-10.md) | QS-19 Thử OCR ảnh thật, tinh chỉnh | QS-20 Build release + README |
+| [1](day-01.md) | QS-01 Khởi tạo project Flutter ✅ | QS-02 Supabase: bảng và phân quyền |
+| [2](day-02.md) | QS-03 Đăng nhập Google | QS-04 Danh sách và chi tiết |
+| [3](day-03.md) | QS-05 Chụp / chọn ảnh + chọn tác vụ | QS-06 Tìm kiếm không dấu trên Postgres |
+| [4](day-04.md) | QS-07 OCR ra danh sách dòng + bbox | QS-08 Màn tìm kiếm |
+| [5](day-05.md) | QS-09 Màn chọn dòng trên ảnh | QS-10 Tag |
+| [6](day-06.md) | QS-11 Màn sửa nội dung | QS-12 Lọc theo loại / tag / sách / tác giả |
+| [7](day-07.md) | QS-13 Form nguồn + lưu trọn luồng (kèm ảnh) | QS-14 Hiển thị Markdown + LaTeX |
+| [8](day-08.md) | QS-15 Edge Function `ai` gọi Gemini + LlmClient | QS-16 Giới hạn lượt AI mỗi ngày |
+| [9](day-09.md) | QS-17 Đọc công thức từ ảnh | QS-18 Chat với trợ lý |
+| [10](day-10.md) | QS-19 Giải đề → bài "đề + đáp án" | QS-20 Lưu câu trả lời từ chat |
+| [11](day-11.md) | QS-21 Quét mã vạch ISBN | QS-22 Tra sách theo ISBN |
+| [12](day-12.md) | QS-23 Cắt / nắn thẳng ảnh | QS-24 Copy nhanh + chia sẻ |
+| [13](day-13.md) | QS-25 Sửa / xoá, quản lý sách | QS-26 Xuất Markdown / CSV |
+| [14](day-14.md) | QS-27 Giới hạn dung lượng mỗi người | QS-28 Màn tài khoản, nâng cấp, xoá tài khoản |
+| [15](day-15.md) | QS-29 Thanh toán trong app (Google Play Billing) | QS-30 Máy chủ xác minh giao dịch |
+| [16](day-16.md) | QS-31 Thử ảnh thật, đo chất lượng và chi phí | QS-32 Build release + README + chính sách riêng tư |
 
 ## Phụ thuộc chính
-QS-01 → mọi ticket. QS-02 → QS-04, 06, 10, 11. QS-03 → QS-05 → QS-07 → QS-09 → QS-11. QS-13 → QS-14 → vào form của QS-11. QS-17 chèn vào giữa QS-03 và QS-05 (gọi lại ở màn chụp).
+- QS-02 → 03, 04, 06, 16. QS-05 → 07 → 09 → 11 → 13.
+- QS-15 → 17, 18; QS-16 ghép vào function của QS-15. QS-17 → 19. QS-18 → 20.
+- QS-27 → 28 → 29 → 30.
+
+## Việc làm sớm ngoài code
+Tài khoản Supabase, API key Gemini, OAuth client Google, **tài khoản Google Play Developer** (xét duyệt lâu; tài khoản cá nhân mới còn phải thử nghiệm kín một thời gian trước khi phát hành công khai).
+
+## Cắt khỏi đợt này
+Web, iOS, ảnh trích dẫn, gợi ý tag bằng AI, offline, widget, xuất Notion/PDF, gộp nhiều trang, chat giọng nói.
+
+Nếu hết thời gian đồ án: bỏ QS-29, QS-30 (đổi gói bằng tay) là vẫn demo đủ.
 
 ## Quy trình mỗi ticket
 1. Làm theo Spec/Pipeline trong file ngày.
-2. Chạy phần **Test** của ticket; `flutter analyze` sạch.
-3. Viết `report/QS-xx.md` theo [mẫu](../report/TEMPLATE.md) (làm gì, file đổi, quyết định, còn nợ).
-4. Commit riêng: `QS-xx: <tên>`.
+2. Chạy phần **Test**; `flutter analyze` sạch. Test tự động không gọi Gemini hay Play thật.
+3. Viết `report/QS-xx.md` theo [mẫu](../report/TEMPLATE.md).
+4. Commit riêng: `QS-xx : <tên>`.
 
-## Rủi ro
-- OCR sai dấu tiếng Việt với ảnh mờ/font lạ → QS-19 gom 20 ảnh mẫu để đo tỉ lệ sai sớm; nếu >15% dòng sai thì mở ticket thêm cloud OCR.
-- Tách câu khi ngắt dòng/ngắt trang → QS-09 chỉ gộp dòng đơn giản; người dùng sửa tay là đủ.
-- ML Kit chỉ chạy Android/iOS thật, không chạy desktop/web → test bằng máy/emulator Android.
+Lưu ý từ QS-01: import `package:material_ui/material_ui.dart`; thêm gói bằng `flutter pub add`. `drift`, `drift_flutter`, `drift_dev`, `build_runner` không còn dùng → gỡ ở QS-04.

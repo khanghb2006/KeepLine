@@ -2,50 +2,82 @@
 
 ## Mô tả
 
-App mobile giúp lưu lại những câu hay từ sách, báo, biển hiệu… chỉ bằng cách chụp ảnh. Người dùng chọn đúng câu mình thích. App chuyển câu đó sang text, lưu kèm nguồn và gắn tag, sau này tìm lại và dùng khi viết bài.
+App mobile giúp biến những gì chụp được (trang sách, bảng trên lớp, đề bài, biển hiệu…) thành nội dung dùng lại được. Chụp ảnh ngay trong app hoặc chọn ảnh có sẵn, rồi: lấy chữ, lấy công thức toán/hoá, hoặc nhờ trợ lý AI giải đề. Có thể hỏi tiếp trợ lý về nội dung đó, lưu lại kèm nguồn và tag, sau này tìm lại để viết bài hoặc ôn tập.
 
-**Vấn đề:** Chụp ảnh câu hay xong, lúc cần dùng lại phải nhìn ảnh gõ lại từng chữ. Ảnh lẫn trong thư viện nên khó tìm.
+**Vấn đề:** Chụp ảnh xong, lúc cần dùng lại phải nhìn ảnh gõ lại từng chữ; công thức càng khó gõ. Ảnh lẫn trong thư viện nên khó tìm. Muốn hỏi AI thì phải chuyển qua app khác, câu trả lời hay lại trôi mất trong lịch sử chat.
 
-**Người dùng:** Học sinh, sinh viên viết văn, người hay đọc sách, người làm nội dung.
+**Người dùng:** Nhà văn, người viết lách và làm nội dung; học sinh, sinh viên; người làm nghiên cứu; người hay đọc sách.
 
 ## Tính năng
 
 ### MVP
 
-1. **Chụp và nhận dạng chữ (OCR):** Chụp ảnh mới hoặc chọn ảnh có sẵn. Hỗ trợ tốt tiếng Việt có dấu.
-2. **Chọn phần cần lấy:** Mặc định lấy toàn bộ trang. Ai chỉ cần một phần thì quẹt hoặc chạm vào các dòng trên ảnh để bỏ chọn / chọn lại, chỉ lấy phần đã chọn.
-3. **Sửa text:** Chỉnh lại chữ nếu OCR đọc sai.
-4. **Lưu kèm nguồn:** Tên sách, tác giả, số trang. Có thể quét mã vạch ISBN để tự điền thông tin sách.
-5. **Gắn tag và phân loại:** Theo chủ đề (động lực, tình yêu, nghị luận…) hoặc theo sách.
-6. **Tìm kiếm:** Tìm theo từ khoá, kể cả gõ không dấu. Lọc được theo tag, sách, tác giả.
-7. **Sao chép nhanh:** Bấm một lần để copy câu, dán vào bất kỳ đâu.
+1. **Chụp ngay hoặc chọn ảnh:** Chụp bằng camera rồi làm tác vụ luôn trên ảnh đó, không cần lưu vào thư viện trước. Sau khi có ảnh, chọn một trong ba việc:
+   - **Lấy chữ** (OCR trên máy, không cần mạng).
+   - **Đọc công thức** (AI).
+   - **Giải đề** (AI).
+2. **Chọn phần cần lấy:** Mặc định lấy toàn bộ trang. Quẹt hoặc chạm vào các dòng trên ảnh để bỏ chọn / chọn lại.
+3. **Sửa nội dung:** Chỉnh lại nếu đọc sai, có xem trước công thức.
+4. **Công thức toán và hoá:** Ảnh chụp bảng, vở, sách được chuyển thành văn bản kèm công thức LaTeX (hiển thị đúng dạng công thức), lưu và copy lại được.
+5. **Trợ lý AI (mini agent):** Hỏi đáp về nội dung đã lấy từ ảnh: giải thích, tóm tắt, dịch, gợi ý ý viết…
+6. **Giải đề và lưu thành bài:** Chụp đề → trợ lý giải → xem lại, sửa → lưu thành một bài gồm **đề + đáp án**.
+7. **Lưu từ cuộc trò chuyện:** Lưu câu trả lời của trợ lý thành ghi chú mới, hoặc làm đáp án của bài.
+8. **Lưu kèm nguồn:** Tên sách/tài liệu, tác giả, số trang. Có thể quét mã vạch ISBN để tự điền.
+9. **Gắn tag và phân loại:** Theo loại (câu hay, ghi chú, công thức, bài tập), tag hoặc sách.
+10. **Tìm kiếm:** Theo từ khoá, kể cả gõ không dấu. Lọc theo loại, tag, sách, tác giả.
+11. **Sao chép, chia sẻ, xuất:** Copy 1 chạm; xuất Markdown/CSV.
 
-### Mở rộng
+### Tài khoản và gói dịch vụ
 
-- **Tạo ảnh trích dẫn:** Chọn mẫu nền và font, xuất ảnh để đăng mạng xã hội.
-- **Gợi ý tag tự động** bằng AI dựa trên nội dung câu.
-- **Đồng bộ nhiều thiết bị** qua tài khoản.
-- **Widget "Câu hay mỗi ngày"** trên màn hình chính.
-- **Xuất dữ liệu** ra Markdown, CSV hoặc Notion.
+Người dùng đăng nhập bằng Google. Không cần nhập khoá API: máy chủ gọi AI thay người dùng.
+
+| | Miễn phí | Pro: 125.000đ (~5 USD)/tháng |
+|---|---|---|
+| Lượt hỏi AI mỗi ngày | 5 | 10 (đề xuất) |
+| Dung lượng lưu trữ (câu hay, tài liệu học tập, ảnh) | 0.5 GB | 5 GB (đề xuất) |
+| Lấy chữ từ ảnh (OCR) | Không giới hạn | Không giới hạn |
+
+- Một lượt = một lần đọc công thức, một lần giải đề, hoặc một câu hỏi trợ lý. Reset lúc 0 giờ (giờ Việt Nam). Gọi lỗi không mất lượt.
+- Hết dung lượng: vẫn xem, xoá, xuất được; chỉ không thêm mới.
+- Hết hạn Pro: về gói miễn phí, không xoá dữ liệu.
+- Người dùng xoá được tài khoản và toàn bộ dữ liệu.
+
+### Mở rộng (chưa làm)
+
+- Web, iOS.
+- Tạo ảnh trích dẫn để đăng mạng xã hội.
+- Gợi ý tag tự động bằng AI.
+- Dùng offline.
+- Widget "Câu hay mỗi ngày".
+- Xuất Notion, xuất PDF có công thức.
+- Gộp nhiều trang thành một ghi chú.
+- Chat bằng giọng nói; trợ lý tự tìm trong toàn bộ thư viện.
 
 ## Công nghệ
 
 | Phần | Công cụ |
 |---|---|
-| App mobile | Flutter (một code chạy cả Android và iOS) |
-| OCR | Google ML Kit Text Recognition (chạy trên máy, miễn phí). Dự phòng khi ảnh khó đọc: Google Cloud Vision API hoặc một mô hình AI đọc ảnh |
-| Chọn dòng trên ảnh | Dùng khung toạ độ (bounding box) của từng dòng mà ML Kit trả về để vẽ vùng chạm |
-| Quét ISBN | ML Kit Barcode Scanning + Google Books API / Open Library API |
-| Lưu dữ liệu offline | SQLite (gói `drift` hoặc `sqflite`), tìm kiếm bằng FTS5 kèm cột text đã bỏ dấu |
-| Tài khoản và đồng bộ | Supabase (Auth + Postgres + Storage) hoặc Firebase |
-| Tạo ảnh trích dẫn | Flutter `RepaintBoundary` → PNG, chia sẻ bằng `share_plus` |
-| Gợi ý tag (mở rộng) | API của một mô hình ngôn ngữ (LLM) |
+| App mobile | Flutter (Android trước) |
+| Chụp / chọn ảnh | `image_picker`; ML Kit Document Scanner |
+| OCR chữ thường | Google ML Kit Text Recognition (trên máy, miễn phí) |
+| Đăng nhập, database, lưu ảnh, máy chủ | Supabase (Auth, Postgres, Storage, Edge Functions) |
+| Đọc công thức, giải đề, chat | Gemini (`gemini-3.8-flash`), gọi từ Edge Function |
+| Hiển thị Markdown + LaTeX | `gpt_markdown` (hoặc `flutter_math_fork`) |
+| Thanh toán | Google Play Billing |
+| Quét ISBN | ML Kit Barcode Scanning + Open Library / Google Books API |
 
 ## Luồng chính
 
-Chụp ảnh → OCR → chọn dòng → sửa text → thêm nguồn và tag → lưu → tìm kiếm và copy khi cần.
+1. **Lấy chữ:** Chụp → OCR → chọn dòng → sửa → nguồn và tag → lưu.
+2. **Công thức:** Chụp → AI đọc → xem trước, sửa → nguồn và tag → lưu.
+3. **Giải đề:** Chụp → AI chép đề và giải → xem, sửa → lưu thành bài (đề + đáp án).
+4. **Hỏi đáp:** Mở một ghi chú → hỏi trợ lý → lưu câu trả lời nếu cần.
 
 ## Rủi ro cần lưu ý
 
-- OCR có thể đọc sai dấu tiếng Việt, nhất là ảnh mờ hoặc font lạ. Cần thử sớm với nhiều loại sách khác nhau.
+- OCR có thể đọc sai dấu tiếng Việt. ML Kit **không đọc được công thức**, phần đó phải dùng AI.
+- AI có thể đọc sai công thức hoặc **giải sai**: luôn cho xem và sửa trước khi lưu, ghi rõ "đáp án do AI tạo".
+- Lưu, tìm và các tính năng AI cần mạng; ảnh và nội dung được gửi tới Google. Phải báo người dùng.
+- Chi phí: 0.5 GB mỗi người vượt xa gói miễn phí của Supabase khi đông người dùng; mỗi lượt AI đều tốn tiền, kể cả của người dùng miễn phí.
+- Giới hạn lượt và dung lượng phải kiểm ở máy chủ.
 - Tách câu khi đoạn văn bị ngắt dòng hoặc ngắt giữa hai trang.

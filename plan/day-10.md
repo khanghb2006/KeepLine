@@ -1,30 +1,29 @@
-# Ngày 10 — Thử thật và đóng gói
+# Ngày 10 — Đề và đáp án
 
-## QS-19 (A) Thử OCR ảnh thật, tinh chỉnh
+## QS-19 (A) Giải đề → bài "đề + đáp án"
 
-- **Cần có:** QS-05, QS-07, QS-09, QS-17; **20 ảnh mẫu** (sách in, báo, biển hiệu; sáng/tối; nghiêng; ảnh mờ) bỏ vào `app/test_assets/real/`.
-- **Tài liệu:** https://developers.google.com/ml-kit/vision/text-recognition/v2 (giới hạn); [PLAN.md](PLAN.md) phần Rủi ro.
+- **Cần có:** QS-17, QS-14, QS-13; QS-18 (nút hỏi thêm).
+- **Tài liệu:** https://ai.google.dev/gemini-api/docs/image-understanding
 - **Spec:**
-  - Với mỗi ảnh, ghi lại câu đúng (ground truth) vào `test_assets/real/expected.txt` (mỗi ảnh một dòng, chỉ cần 1-2 câu chính).
-  - Script `integration_test/ocr_accuracy_test.dart` chạy OCR cả 20 ảnh, in tỉ lệ ký tự sai (so ground truth sau khi chuẩn hoá khoảng trắng) và tỉ lệ ảnh đọc đúng hoàn toàn.
-  - Chỉnh những gì rẻ: thứ tự dòng khi có 2 cột, bỏ dòng quá ngắn/nhiễu (<2 ký tự) khỏi danh sách chọn.
-  - **Ngưỡng quyết định:** nếu >15% ảnh sai nặng, ghi vào report đề xuất mở ticket cloud OCR; **không** tự làm trong ticket này.
-- **Pipeline:** ảnh → OCR → so ground truth → bảng kết quả → vá lỗi rẻ → chạy lại.
-- **Test:** chính script trên; kết quả (bảng 20 dòng) dán vào report.
-- **Code tại:** `app/integration_test/ocr_accuracy_test.dart`, `app/test_assets/real/`, `app/lib/features/ocr/ocr_service.dart`.
+  - Nút **Giải đề**: gửi ảnh, system prompt (trong Edge Function, `task: 'solve'`) yêu cầu trả đúng 2 phần `<de>…</de>` (chép đề) và `<dap_an>…</dap_an>` (lời giải từng bước), Markdown + LaTeX; thiếu dữ kiện hoặc ảnh không đọc được thì nói rõ, không tự bịa.
+  - `parseSolution(String) → ({String problem, String answer})`; thiếu thẻ → đề để trống, toàn bộ text vào đáp án (không mất kết quả đã trả tiền).
+  - Màn kết quả: đề và đáp án, mỗi phần xem trước/sửa được; dòng cảnh báo "Đáp án do AI tạo, hãy kiểm tra lại".
+  - Lưu `type = problem` qua form QS-13 → mở màn chi tiết, có nút **Hỏi trợ lý** (QS-18).
+  - Spinner, Huỷ, lỗi: dùng lại cách của QS-17.
+- **Pipeline:** ảnh → `LlmClient` → `parseSolution` → xem/sửa → `NoteDraft{content: đề, answer: đáp án}` → lưu.
+- **Test (`test/ai/parse_solution_test.dart`):** đủ 2 thẻ; thiếu thẻ; thẻ không đóng; có LaTeX chứa `<`, `>`. Widget: lưu xong chi tiết hiện đủ đề + đáp án.
+- **Code tại:** `app/lib/features/ai/solve.dart`, `solve_page.dart`.
 - **Report:** `report/QS-19.md`
 
-## QS-20 (B) Build release + README
+## QS-20 (B) Lưu câu trả lời từ chat
 
-- **Cần có:** tất cả ticket trước xong; QS-19 không nhất thiết xong.
-- **Tài liệu:** https://docs.flutter.dev/deployment/android · https://pub.dev/packages/flutter_launcher_icons
+- **Cần có:** QS-18.
+- **Tài liệu:** https://api.flutter.dev/flutter/material/PopupMenuButton-class.html
 - **Spec:**
-  - Tên app "Sổ Câu Hay", icon (có thể dùng icon đơn giản, chữ cái đầu), `applicationId` cuối cùng.
-  - Tạo keystore, cấu hình ký (`key.properties` **không commit**, thêm vào `.gitignore`).
-  - `flutter build apk --release` ra APK cài được trên máy thật.
-  - `README.md` ở gốc: cách chạy, cách test, cấu trúc thư mục, danh sách tính năng đã có / chưa có (khớp phần "Cắt khỏi 2 tuần" ở PLAN).
-  - Smoke test checklist (trong README): cài APK → chụp → lưu → tìm không dấu → copy → xuất CSV, đánh dấu từng bước đã chạy trên máy thật.
-- **Pipeline:** icon + tên → keystore → build release → cài thử → chạy checklist.
-- **Test:** `flutter test` toàn bộ pass; `flutter analyze` sạch; APK release cài và chạy checklist 6 bước không crash; kiểm tra `key.properties` và `*.jks` không có trong `git status`.
-- **Code tại:** `app/android/app/build.gradle`, `app/android/key.properties` (local), `.gitignore`, `README.md`.
+  - Mỗi câu trả lời có menu: **Lưu thành ghi chú mới**, **Lưu làm đáp án**, **Sao chép**.
+  - Ghi chú mới: `NoteDraft{type: note, content: câu trả lời}`, form điền sẵn tiêu đề = câu hỏi, cùng sách với ghi chú gốc.
+  - Làm đáp án: ghi chú gốc thành `problem`, `answer` = câu trả lời; đã có đáp án thì hỏi "Thay / Nối thêm / Huỷ".
+- **Pipeline:** message → menu → form QS-13 hoặc `updateNote`.
+- **Test:** unit: nối thêm giữ đáp án cũ; tìm kiếm thấy đáp án mới. Widget: lưu thành ghi chú mới → Home tăng 1; thay đáp án có xác nhận.
+- **Code tại:** `app/lib/features/ai/chat_page.dart`, `app/lib/db/notes_repo.dart`, `app/test/ai/save_reply_test.dart`.
 - **Report:** `report/QS-20.md`

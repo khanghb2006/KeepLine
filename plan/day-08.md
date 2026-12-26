@@ -1,28 +1,37 @@
-# Ngày 8 — Dùng lại câu đã lưu
+# Ngày 8 — AI và giới hạn lượt
 
-## QS-15 (A) Copy nhanh + chia sẻ
+> Cần có API key Gemini trước khi bắt đầu.
 
-- **Cần có:** QS-04 (danh sách/chi tiết).
-- **Tài liệu:** https://api.flutter.dev/flutter/services/Clipboard-class.html · https://pub.dev/packages/share_plus
+## QS-15 (A) Edge Function `ai` gọi Gemini + LlmClient
+
+- **Cần có:** QS-03; API key Gemini từ Google AI Studio.
+- **Tài liệu:** https://ai.google.dev/gemini-api/docs/text-generation · https://ai.google.dev/gemini-api/docs/image-understanding · https://supabase.com/docs/guides/functions
 - **Spec:**
-  - Mỗi dòng ở danh sách có nút copy: **1 chạm** → copy nội dung, SnackBar "Đã chép".
-  - Hàm `String formatQuote(Quote q, Book? b)`: `“text”` + xuống dòng + `— Tác giả, Tên sách, tr. N` (bỏ phần nào thiếu, không để dấu phẩy thừa).
-  - Màn chi tiết có thêm 2 nút: "Chép kèm nguồn" (dùng `formatQuote`) và "Chia sẻ" (`Share.share`).
-  - Nút copy ở danh sách chép **chỉ text**; kèm nguồn nằm ở màn chi tiết.
-- **Pipeline:** tap → `Clipboard.setData` → SnackBar. Chia sẻ: `formatQuote` → `Share.share`.
-- **Test (`test/share/format_quote_test.dart`):** đủ nguồn; thiếu trang; thiếu tác giả; không có sách → chỉ có text trong ngoặc kép; không có dấu `, ,` hay `—` treo. Widget test: bấm nút copy → `Clipboard` chứa đúng text (mock `SystemChannels.platform`).
-- **Code tại:** `app/lib/features/share/format_quote.dart`, `app/lib/features/library/home_page.dart`, `app/lib/features/library/quote_detail_page.dart`.
+  - Khoá nằm trong `supabase secrets set GEMINI_API_KEY=…`; app không bao giờ thấy khoá.
+  - Edge Function `ai` nhận `{task: 'transcribe'|'solve'|'chat', image?, noteId?, question?}`. **System prompt nằm ở máy chủ**; app không gửi được prompt tuỳ ý thay system.
+  - Bắt buộc đăng nhập; giới hạn ảnh 2 MB, câu hỏi 2000 ký tự.
+  - Gọi `POST https://generativelanguage.googleapis.com/v1beta/interactions`, header `x-goog-api-key`, `Api-Revision: 2026-05-20`; body `model: "gemini-3.8-flash"`, `system_instruction`, `input: [{type:"text",…}, {type:"image", data, mime_type}]`, `store: false`. Không gửi `temperature`, `top_p`, `top_k`.
+  - Trả lời: ghép text trong `steps[]` loại `model_output`. **Trước khi code**, mở API reference xác nhận cấu trúc `steps`, tên trường đếm token và cách gửi lịch sử chat; ghi vào report.
+  - Tên model đặt trong biến môi trường để đổi không cần sửa code.
+  - Lỗi trả mã rõ ràng: `quota` (QS-16), `busy` (429/503), `blocked`, `failed`. Không log ảnh, nội dung, khoá.
+  - App: `LlmClient` gọi `functions.invoke('ai')`, timeout 120 giây. Trước lần dùng đầu, báo người dùng: ảnh và nội dung được gửi tới Google.
+- **Pipeline:** app → `functions.invoke` → kiểm đăng nhập + quota → Gemini → `{text, remaining}`.
+- **Test:** (Deno test, giả `fetch`) body đúng; chưa đăng nhập → 401; ảnh quá lớn → từ chối, không gọi Gemini; lỗi Gemini ra đúng mã. Thủ công: một lượt thật.
+- **Code tại:** `supabase/functions/ai/`, `app/lib/features/ai/llm_client.dart`.
 - **Report:** `report/QS-15.md`
 
-## QS-16 (B) Sửa / xoá câu, quản lý sách
+## QS-16 (B) Giới hạn lượt AI mỗi ngày
 
-- **Cần có:** QS-04, QS-10, QS-11 (form).
-- **Tài liệu:** https://api.flutter.dev/flutter/material/Dismissible-class.html
+- **Cần có:** QS-02. Ghép vào function của QS-15 cuối ngày.
+- **Tài liệu:** https://supabase.com/docs/guides/database/functions
 - **Spec:**
-  - Màn chi tiết có "Sửa": dùng lại form QS-11 ở chế độ sửa (đổi text, nguồn, tag) → `updateQuote` + `setQuoteTags`; `text_no_accent` cập nhật theo.
-  - "Xoá" có hộp thoại xác nhận; xoá câu cũng xoá file ảnh đã copy. Có thể vuốt để xoá ở danh sách (kèm Hoàn tác 5 giây bằng SnackBar).
-  - Màn "Sách": liệt kê sách + số câu; đổi tên/tác giả sách (cập nhật mọi câu thuộc sách); xoá sách chỉ cho phép khi sách không còn câu nào (nếu còn, thông báo lý do).
-- **Pipeline:** chi tiết → Sửa → form (prefill) → `updateQuote`. Xoá → confirm → `deleteQuote` + xoá file.
-- **Test:** unit: sửa text → tìm bằng từ mới ra, từ cũ không ra; xoá quote → tag/liên kết mất, tag vẫn còn; đổi tên sách → các câu hiện tên mới; xoá sách còn câu → bị từ chối. Widget: vuốt xoá rồi bấm Hoàn tác → câu quay lại.
-- **Code tại:** `app/lib/features/library/books_page.dart`, `app/lib/features/editor/save_form_page.dart`, `app/lib/db/database.dart`, `app/test/library/edit_delete_test.dart`.
+  - Bảng `ai_usage(user_id, day, used)`; người dùng chỉ đọc dòng của mình.
+  - Hàm SQL `consume_ai(uid)`: trong **một câu lệnh** kiểm giới hạn theo gói và cộng 1 (bấm liên tiếp không vượt được); hết lượt trả lỗi. `refund_ai(uid)` khi Gemini lỗi. Chỉ `service_role` gọi được.
+  - Ngày tính theo giờ Việt Nam (`Asia/Ho_Chi_Minh`), reset lúc 0 giờ.
+  - `pro` đã quá `plan_expires_at` → tính như `free`.
+  - Một "lượt" = một lần gọi AI (đọc công thức, giải đề, hoặc một câu chat). OCR trên máy không tính.
+  - App hiện "Còn n/5 lượt hôm nay"; hết lượt → hộp thoại mời nâng cấp (màn nâng cấp làm ở QS-28).
+- **Pipeline:** `ai` function → `consume_ai` → Gemini → (lỗi thì `refund_ai`).
+- **Test:** (pgTAP) free được 5, lần 6 bị chặn; pro được 10; hết hạn pro về 5; qua ngày mới reset; người dùng thường không gọi được `consume_ai`/`refund_ai` và không sửa được `ai_usage`.
+- **Code tại:** `supabase/migrations/`, `supabase/tests/quota_test.sql`, `supabase/functions/ai/`, `app/lib/features/ai/quota_badge.dart`.
 - **Report:** `report/QS-16.md`

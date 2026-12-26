@@ -1,19 +1,18 @@
-# Ngày 4 — Chọn dòng và tìm kiếm
+# Ngày 4 — OCR
 
-## QS-07 (A) Màn chọn dòng trên ảnh
+## QS-07 (A) OCR ra danh sách dòng + bbox
 
-- **Cần có:** QS-05 (`OcrLine` + bbox).
-- **Tài liệu:** https://api.flutter.dev/flutter/widgets/CustomPaint-class.html · https://api.flutter.dev/flutter/widgets/GestureDetector-class.html
+- **Cần có:** QS-05.
+- **Tài liệu:** https://pub.dev/packages/google_mlkit_text_recognition · https://developers.google.com/ml-kit/vision/text-recognition/v2
 - **Spec:**
-  - Hiển thị ảnh vừa khung (`BoxFit.contain`), vẽ lớp phủ mỗi dòng một hình chữ nhật bằng `CustomPaint`.
-  - **Mặc định tất cả dòng được chọn** (nền xanh trong suốt). Chạm một dòng → bật/tắt.
-  - Quẹt ngón tay qua nhiều dòng → bật/tắt hàng loạt theo trạng thái dòng đầu tiên chạm.
-  - Nút "Chọn tất cả / Bỏ hết". Nút "Tiếp" bị tắt khi không có dòng nào được chọn.
-  - Hàm quy đổi toạ độ ảnh → màn hình tách riêng, có test (scale + offset do `contain`).
-  - Kết quả: `List<OcrLine>` đã chọn, giữ thứ tự → chuyển sang QS-09.
-- **Pipeline:** `OcrLine[]` → `selected: Set<int>` mặc định = tất cả → tap/drag → hit-test bbox → "Tiếp" trả `selected` theo thứ tự.
-- **Test:** unit test `imageRectToScreen` (ảnh 1000×2000 trong khung 500×500 → tỉ lệ & offset đúng); unit test hit-test điểm trong/ngoài bbox; widget test: mở màn với 3 dòng → cả 3 được chọn → chạm dòng 2 → "Tiếp" trả 2 dòng (1 và 3).
-- **Code tại:** `app/lib/features/select/select_page.dart`, `app/lib/features/select/geometry.dart`, `app/test/select/geometry_test.dart`.
+  - `Future<List<OcrLine>> recognize(String path)`; `OcrLine{ String text; Rect box; }`.
+  - `TextRecognizer(script: TextRecognitionScript.latin)` (đọc được dấu tiếng Việt). Duyệt `blocks → lines`, sắp trên xuống, trái sang phải. `box` theo pixel ảnh gốc.
+  - Gọi `recognizer.close()` sau khi xong.
+  - Không có chữ → danh sách rỗng; màn hình hiện "Không thấy chữ trong ảnh".
+  - Nối vào nút **Lấy chữ** của QS-05.
+- **Pipeline:** path → `InputImage.fromFilePath` → `processImage` → map → sort.
+- **Test:** unit test sort/map bằng dữ liệu giả; integration test trên máy thật với `test_assets/sample_vi_1.jpg`: ≥ 1 dòng và chứa một từ có dấu biết trước.
+- **Code tại:** `app/lib/features/ocr/ocr_service.dart`, `app/test_assets/`, `app/integration_test/ocr_test.dart`.
 - **Report:** `report/QS-07.md`
 
 ## QS-08 (B) Màn tìm kiếm
@@ -21,11 +20,9 @@
 - **Cần có:** QS-06, QS-04.
 - **Tài liệu:** https://api.flutter.dev/flutter/material/SearchBar-class.html
 - **Spec:**
-  - Ô tìm kiếm ở đầu Home. Gõ → danh sách thu gọn thành kết quả `searchQuotes` (debounce 250 ms). Xoá ô → về danh sách đầy đủ.
-  - Gõ không dấu vẫn ra câu có dấu.
-  - Không có kết quả → "Không tìm thấy câu nào".
-  - Đoạn khớp được tô đậm không bắt buộc (bỏ qua, YAGNI).
-- **Pipeline:** `TextField` → `Timer` debounce → đổi stream truyền vào `StreamBuilder` (`q.isEmpty ? watchQuotes : searchQuotes(q)`).
-- **Test:** widget test với DB in-memory có 3 câu: gõ `"nghi luan"` còn 1 câu; gõ `"zzz"` hiện "Không tìm thấy"; xoá ô quay lại 3 câu.
-- **Code tại:** `app/lib/features/search/search_bar.dart` (nhúng vào `home_page.dart`), `app/test/search/search_bar_test.dart`.
+  - Ô tìm ở đầu Home, debounce 250 ms. Xoá ô → danh sách đầy đủ.
+  - Không có kết quả → "Không tìm thấy".
+- **Pipeline:** `TextField` → `Timer` → đổi stream (`q.isEmpty ? watchNotes() : searchNotes(q)`).
+- **Test:** widget test 3 ghi chú: `"nghi luan"` còn 1; `"zzz"` hiện "Không tìm thấy"; xoá ô còn 3.
+- **Code tại:** `app/lib/features/search/search_bar.dart`, `app/test/search/search_bar_test.dart`.
 - **Report:** `report/QS-08.md`

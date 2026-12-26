@@ -1,29 +1,33 @@
-# Ngày 6 — Lưu end-to-end và lọc
+# Ngày 6 — Sửa nội dung và lọc
 
-## QS-11 (A) Form nguồn + lưu trọn luồng
+## QS-11 (A) Màn sửa nội dung
 
-- **Cần có:** QS-09, QS-10 (TagPicker), QS-02 (DB), QS-06 (`removeAccents` trong `addQuote`).
-- **Tài liệu:** https://docs.flutter.dev/cookbook/forms/validation
+- **Cần có:** QS-09.
+- **Tài liệu:** https://api.flutter.dev/flutter/material/TextField-class.html
 - **Spec:**
-  - Form: tên sách (gợi ý tự động từ sách đã lưu), tác giả, số trang, `TagPicker`. Tất cả không bắt buộc (cho phép lưu câu không rõ nguồn).
-  - Nút "Lưu": `upsertBook` (nếu có tên sách; trùng tên + tác giả thì dùng lại sách cũ) → `addQuote` → `setQuoteTags` → copy ảnh gốc vào thư mục app (`image_path`) → về Home và hiện SnackBar "Đã lưu".
-  - Chỗ để nút "Quét ISBN" (QS-13) — hiện đặt nút tắt, chưa làm.
-  - **Đây là ticket nối toàn luồng:** Chụp → OCR → Chọn → Sửa → Form → Lưu → thấy ở Home.
-- **Pipeline:** text + ảnh + form → transaction DB (book, quote, tags) → pop về Home.
-- **Test:** integration test chạy cả luồng với ảnh mẫu `test_assets/sample_vi_1.jpg` (bỏ qua bước camera, đưa path thẳng): sau khi lưu, Home có đúng 1 câu, đúng tên sách; lưu 2 câu cùng sách → `books` chỉ 1 dòng. Unit test: lỗi giữa chừng (giả lập throw) → không có quote nửa vời (transaction rollback).
-- **Code tại:** `app/lib/features/editor/save_form_page.dart`, `app/lib/db/database.dart` (hàm `saveQuote` dạng transaction), `app/integration_test/full_flow_test.dart`.
+  - `joinLines(List<String>)`: nối bằng khoảng trắng; dòng kết thúc `-` thì bỏ `-` và nối liền; kết thúc `.!?:` thì xuống dòng.
+  - `TextField` nhiều dòng, sửa tự do; nút "Gộp đoạn / Giữ ngắt dòng" (mặc định gộp).
+  - Ảnh gốc thu nhỏ phía trên, chạm để xem lớn.
+  - Chọn loại lưu: **Câu hay** (mặc định) hoặc **Ghi chú**.
+  - "Tiếp" → QS-13; tắt khi text rỗng.
+  - Màn này nhận `String` ban đầu (không phụ thuộc OCR) để QS-17, QS-19, QS-25 dùng lại.
+- **Pipeline:** `OcrLine[]` → `joinLines` → `EditContentPage(initialText)` → text cuối.
+- **Test (`test/editor/join_lines_test.dart`):**
+  1. `["Học", "tập suốt đời"]` → `"Học tập suốt đời"`.
+  2. `["bất-", "tận"]` → `"bấttận"`.
+  3. `["Xong rồi.", "Câu mới"]` → xuống dòng.
+  4. Rỗng → `""`.
+- **Code tại:** `app/lib/features/editor/edit_content_page.dart`, `join_lines.dart`.
 - **Report:** `report/QS-11.md`
 
-## QS-12 (B) Lọc theo tag / sách / tác giả
+## QS-12 (B) Lọc theo loại / tag / sách / tác giả
 
 - **Cần có:** QS-08, QS-10.
 - **Tài liệu:** https://api.flutter.dev/flutter/material/ChoiceChip-class.html
 - **Spec:**
-  - Nút "Lọc" cạnh ô tìm kiếm mở bottom sheet: chọn nhiều tag (AND), chọn 1 sách, chọn 1 tác giả. Nút "Xoá lọc".
-  - Lọc kết hợp được với từ khoá tìm kiếm.
-  - Hàm `searchQuotes({String q = '', Set<int> tagIds = const {}, int? bookId, String? author})`.
-  - Hiện số bộ lọc đang bật trên nút ("Lọc (2)").
-- **Pipeline:** filter state ở Home → truyền xuống `searchQuotes` → Stream.
-- **Test (`test/db/filter_test.dart`):** dữ liệu 4 câu, 2 sách, 3 tag. Lọc tag A → đúng tập; tag A + B (AND) → giao; lọc sách; lọc tác giả; tag + từ khoá cùng lúc; bộ lọc không có kết quả → danh sách rỗng.
-- **Code tại:** `app/lib/features/search/filter_sheet.dart`, `app/lib/db/database.dart`, `app/test/db/filter_test.dart`.
+  - Nút "Lọc (n)" mở bottom sheet: loại, nhiều tag (AND), 1 sách, 1 tác giả, "Xoá lọc".
+  - Mở rộng `search_notes` với tham số lọc (mặc định rỗng), kết hợp được với từ khoá.
+- **Pipeline:** filter state ở Home → `searchNotes(q, type, tagIds, bookId, author)` → `rpc`.
+- **Test:** (pgTAP) lọc loại; tag A; tag A+B; sách; tác giả; tag + từ khoá; không có kết quả.
+- **Code tại:** `app/lib/features/search/filter_sheet.dart`, `supabase/migrations/`, `supabase/tests/filter_test.sql`.
 - **Report:** `report/QS-12.md`

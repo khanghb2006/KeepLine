@@ -1,36 +1,30 @@
-# Ngày 3 — OCR và tiếng Việt
+# Ngày 3 — Ảnh và tìm kiếm
 
-## QS-05 (A) OCR ra danh sách dòng + bbox
+## QS-05 (A) Chụp / chọn ảnh + chọn tác vụ
 
-- **Cần có:** QS-03 (có file ảnh).
-- **Tài liệu:** https://pub.dev/packages/google_mlkit_text_recognition · https://developers.google.com/ml-kit/vision/text-recognition/v2
+- **Cần có:** QS-01; máy hoặc emulator Android.
+- **Tài liệu:** https://pub.dev/packages/image_picker
 - **Spec:**
-  - Hàm `Future<List<OcrLine>> recognize(String path)`; `OcrLine{ String text; Rect box; }`.
-  - Dùng `TextRecognizer(script: TextRecognitionScript.latin)` (latin đọc được dấu tiếng Việt). Duyệt `blocks → lines`, giữ thứ tự từ trên xuống dưới, trái sang phải.
-  - `box` là toạ độ theo pixel ảnh gốc (QS-07 sẽ quy đổi sang màn hình).
-  - Gọi `recognizer.close()` sau khi xong.
-  - Ảnh không có chữ → trả danh sách rỗng; màn placeholder hiện "Không thấy chữ trong ảnh".
-- **Pipeline:** path → `InputImage.fromFilePath` → `processImage` → map sang `OcrLine` → sort.
-- **Test:** `test_assets/sample_vi_1.jpg` (một trang sách tiếng Việt, dev tự chụp). Integration test trên máy thật/emulator: kết quả có ≥ 1 dòng, và chứa một từ có dấu đã biết trước (ví dụ "nghị luận"). Unit test phần sort/map bằng dữ liệu giả.
-- **Code tại:** `app/lib/features/ocr/ocr_service.dart`, `app/test_assets/`, `app/integration_test/ocr_test.dart`.
+  - FAB trên Home mở bottom sheet: "Chụp ảnh", "Chọn từ thư viện".
+  - `ImagePicker.pickImage(source, maxWidth: 2048, maxHeight: 2048, imageQuality: 90)`; trả path hoặc `null` nếu huỷ. Giới hạn 2048 px đủ cho OCR và giữ ảnh nhẹ khi gửi AI.
+  - Sau khi có ảnh: màn xem ảnh với 3 nút **Lấy chữ**, **Đọc công thức**, **Giải đề**. Ticket này để placeholder, lần lượt được nối ở QS-07, QS-17, QS-19.
+  - iOS: thêm `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`. Android: không tự khai báo quyền `CAMERA` (image_picker không cần).
+  - Từ chối quyền / lỗi camera → SnackBar, không crash.
+- **Pipeline:** Home → bottom sheet → `pickImage` → `PhotoActionPage(path)`.
+- **Test:** thủ công: chụp OK, chọn thư viện OK, huỷ không lỗi. Widget test: bấm FAB thấy 2 lựa chọn; `PhotoActionPage` có đủ 3 nút.
+- **Code tại:** `app/lib/features/capture/capture_sheet.dart`, `photo_action_page.dart`, `app/ios/Runner/Info.plist`.
 - **Report:** `report/QS-05.md`
 
-## QS-06 (B) Bỏ dấu tiếng Việt + logic tìm kiếm
+## QS-06 (B) Tìm kiếm không dấu trên Postgres
 
 - **Cần có:** QS-02.
-- **Tài liệu:** https://en.wikipedia.org/wiki/Vietnamese_alphabet (bảng dấu); không cần thư viện, dùng bảng ánh xạ ký tự.
+- **Tài liệu:** https://www.postgresql.org/docs/current/unaccent.html · https://supabase.com/docs/guides/database/functions
 - **Spec:**
-  - `String removeAccents(String s)`: chuyển thường, bỏ dấu, `đ→d`. Ví dụ `"Nghị luận Đời"` → `"nghi luan doi"`.
-  - Không phụ thuộc gói ngoài (bảng ánh xạ cho `àáảãạ…`, tránh lỗi NFC/NFD bằng cách xử lý cả hai dạng).
-  - DB: `addQuote/updateQuote` luôn tự điền `text_no_accent = removeAccents(text)`.
-  - Truy vấn: `searchQuotes(String q)`: cắt `q` theo khoảng trắng, mỗi từ đã `removeAccents` phải khớp `LIKE '%từ%'` (AND) trên `text_no_accent`, `author`, `title`.
-  - Escape `%` và `_` trong từ khoá.
-  - `// ponytail: LIKE quét toàn bảng, đổi sang FTS5 nếu >10k câu`.
-- **Pipeline:** query → tách từ → bỏ dấu → build `where` bằng drift → Stream kết quả.
-- **Test (`test/core/vi_text_test.dart`, `test/db/search_test.dart`):**
-  1. `removeAccents("Đường đi ĐẾN")` = `"duong di den"`.
-  2. Chuỗi dạng NFD (dấu rời) cho cùng kết quả như NFC.
-  3. Lưu "Nghị luận xã hội" → tìm `"nghi luan"` ra, tìm `"nghị"` ra, tìm `"xyz"` không ra.
-  4. Tìm `"100%"` không làm hỏng truy vấn.
-- **Code tại:** `app/lib/core/vi_text.dart`, `app/lib/db/database.dart`.
+  - Bật extension `unaccent`. Hàm SQL `search_notes(q)` trả về ghi chú khớp `title`, `content`, `answer`, tên sách, tác giả; bỏ dấu và không phân biệt hoa/thường ở cả hai phía; mỗi từ trong `q` đều phải khớp.
+  - Hàm chạy theo quyền người gọi (`security invoker`) để RLS vẫn áp dụng.
+  - Escape `%`, `_`. Thêm `searchNotes(q)` vào `NoteRepository`.
+  - `-- ponytail: quét toàn bộ ghi chú của một người; thêm cột đã bỏ dấu + index pg_trgm khi chậm`.
+- **Pipeline:** query → `rpc('search_notes')` → danh sách.
+- **Test:** (pgTAP) "nghi luan" và "nghị" ra "Nghị luận xã hội"; "duong di" ra "Đường đi"; chữ chỉ có trong `answer` vẫn ra; "100%" không lỗi; không thấy ghi chú của người khác.
+- **Code tại:** `supabase/migrations/`, `supabase/tests/search_test.sql`, `app/lib/db/notes_repo.dart`.
 - **Report:** `report/QS-06.md`
