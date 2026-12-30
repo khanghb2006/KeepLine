@@ -1,4 +1,4 @@
-# Report QS-xx — <tên ticket>
+# Report KL-xx — <tên ticket>
 
 - Người làm: A / B
 - Ngày: YYYY-MM-DD

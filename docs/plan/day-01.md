@@ -1,10 +1,10 @@
 # Ngày 1 — Nền móng
 
-## QS-01 (A) Khởi tạo project Flutter — ✅ XONG
+## KL-01 (A) Khởi tạo project Flutter — ✅ XONG
 
-Xem [report/QS-01.md](../report/QS-01.md). Còn nợ: chạy `flutter run` trên emulator/máy Android (làm trước QS-03).
+Xem [report/KL-01.md](../report/KL-01.md). Còn nợ: chạy `flutter run` trên emulator/máy Android (làm trước KL-03).
 
-## QS-02 (B) Supabase: bảng và phân quyền
+## KL-02 (B) Supabase: bảng và phân quyền
 
 - **Cần có:** tài khoản Supabase; Supabase CLI + Docker Desktop (để chạy và test trên máy).
 - **Tài liệu:** https://supabase.com/docs/guides/local-development · https://supabase.com/docs/guides/database/postgres/row-level-security · https://supabase.com/docs/guides/local-development/testing/overview
@@ -21,5 +21,5 @@ Xem [report/QS-01.md](../report/QS-01.md). Còn nợ: chạy `flutter run` trên
 - **Pipeline:** viết migration → `supabase db reset` → `supabase test db`.
 - **Test:** (`supabase/tests/rls_test.sql`, pgTAP) user A không đọc/sửa/xoá được dữ liệu của B; A không gắn tag/tin nhắn vào note của B; A không đổi được `plan`; chưa đăng nhập không đọc được gì; xoá note kéo theo `note_tags`, `messages`.
 - **Code tại:** `supabase/migrations/`, `supabase/tests/`.
-- **Branch & PR:** làm trên branch `QS-02` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
-- **Report:** `docs/report/QS-02.md`
+- **Branch & PR:** làm trên branch `KL-02` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+- **Report:** `docs/report/KL-02.md`

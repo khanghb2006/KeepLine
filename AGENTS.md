@@ -27,9 +27,9 @@ flutter test .
 ```
 
 ## Quy trình
-- Làm theo ticket trong `docs/plan/day-XX.md`; xong thì viết `docs/report/QS-xx.md`.
-- Mỗi ticket một branch trùng mã ticket. Trước khi viết spec: `git switch main; git pull; git switch -c QS-xx`.
-- Một ticket một commit: `QS-xx : <tên>`.
+- Làm theo ticket trong `docs/plan/day-XX.md`; xong thì viết `docs/report/KL-xx.md`.
+- Mỗi ticket một branch trùng mã ticket. Trước khi viết spec: `git switch main; git pull; git switch -c KL-xx`.
+- Một ticket một commit: `KL-xx : <tên>`.
 - Code xong: commit, push branch, mở PR vào `main`; người còn lại duyệt rồi mới merge. Không commit thẳng lên `main`.
 - Không thêm dòng `Co-Authored-By` hay "Generated with …" vào commit message và mô tả PR.
 - Không nói "xong" khi chưa chạy analyze và test.
@@ -43,14 +43,14 @@ flutter test .
 
 ## Trước khi viết code cho ticket
 1. Đọc ticket trong `docs/plan/day-XX.md`, `docs/spec/draft.md` và code liên quan.
-2. Viết `docs/spec/QS-xx.md`, ngắn (khoảng một trang), không chép lại ticket.
+2. Viết `docs/spec/KL-xx.md`, ngắn (khoảng một trang), không chép lại ticket.
 3. **Dừng lại, chờ người dùng duyệt** rồi mới viết code.
 4. Khi code cần làm khác spec: sửa spec, hỏi lại, rồi mới làm tiếp.
 
 Mẫu file:
 ```
-# Spec QS-xx — <tên ticket>
-- Branch: `QS-xx` (tạo từ `main`); xong thì mở PR để duyệt
+# Spec KL-xx — <tên ticket>
+- Branch: `KL-xx` (tạo từ `main`); xong thì mở PR để duyệt
 - Mục tiêu: người dùng làm được gì
 - File sẽ thêm / sửa
 - Hàm, class chính: chữ ký và nhiệm vụ
@@ -62,13 +62,13 @@ Mẫu file:
 
 ## Trước khi viết test
 1. Đọc các hàm sẽ test, và nơi gọi chúng. Hàm chưa có thì đọc spec của ticket.
-2. Viết `docs/test/<spec>/<tên test>.md`: `<spec>` là mã ticket (vd `QS-06`), `<tên test>` trùng tên file test (vd `search_test`).
+2. Viết `docs/test/<spec>/<tên test>.md`: `<spec>` là mã ticket (vd `KL-06`), `<tên test>` trùng tên file test (vd `search_test`).
 3. **Dừng lại, chờ người dùng review và đồng ý** rồi mới viết code test.
 4. Test viết đúng theo các case đã duyệt; cần thêm hay đổi case thì sửa file `.md` và báo lại.
 
 Mẫu file:
 ```
-# <tên test> (QS-xx)
+# <tên test> (KL-xx)
 Hàm được test: `file:hàm` — làm gì
 
 | # | Trường hợp | Đầu vào / chuẩn bị | Kết quả mong đợi |

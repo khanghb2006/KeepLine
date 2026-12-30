@@ -1,8 +1,8 @@
 # Ngày 16 — Thử thật và phát hành
 
-## QS-31 (A) Thử ảnh thật, đo chất lượng và chi phí
+## KL-31 (A) Thử ảnh thật, đo chất lượng và chi phí
 
-- **Cần có:** QS-07, QS-17, QS-19, QS-23. Ảnh mẫu trong `src/test_assets/real/`: 20 ảnh chữ, 10 ảnh công thức (in, viết tay; toán, hoá), 10 đề có đáp án chuẩn.
+- **Cần có:** KL-07, KL-17, KL-19, KL-23. Ảnh mẫu trong `src/test_assets/real/`: 20 ảnh chữ, 10 ảnh công thức (in, viết tay; toán, hoá), 10 đề có đáp án chuẩn.
 - **Tài liệu:** https://ai.google.dev/gemini-api/docs/pricing
 - **Spec:**
   - OCR: script in tỉ lệ ký tự sai so với `expected.txt`.
@@ -12,12 +12,12 @@
 - **Pipeline:** ảnh → chạy → so chuẩn → bảng → vá → chạy lại.
 - **Test:** bảng kết quả và chi phí dán vào report.
 - **Code tại:** `src/integration_test/ocr_accuracy_test.dart`, `src/test_assets/real/`.
-- **Branch & PR:** làm trên branch `QS-31` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
-- **Report:** `docs/report/QS-31.md`
+- **Branch & PR:** làm trên branch `KL-31` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+- **Report:** `docs/report/KL-31.md`
 
-## QS-32 (B) Build release + README + chính sách riêng tư
+## KL-32 (B) Build release + README + chính sách riêng tư
 
-- **Cần có:** QS-01 … QS-30.
+- **Cần có:** KL-01 … KL-30.
 - **Tài liệu:** https://docs.flutter.dev/deployment/android · https://supabase.com/docs/guides/deployment
 - **Spec:**
   - Tên "Sổ Câu Hay", icon; build `--release` với `.env` thật; thử OCR trên bản release.
@@ -28,5 +28,5 @@
 - **Pipeline:** build → deploy → cài → checklist.
 - **Test:** mọi test pass, `flutter analyze` sạch, APK không chứa khoá Gemini hay `service_role`.
 - **Code tại:** `README.md`, `docs/privacy.md`, `.gitignore`.
-- **Branch & PR:** làm trên branch `QS-32` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
-- **Report:** `docs/report/QS-32.md`
+- **Branch & PR:** làm trên branch `KL-32` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+- **Report:** `docs/report/KL-32.md`

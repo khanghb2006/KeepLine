@@ -1,8 +1,8 @@
 # Ngày 13 — Sửa, xoá, xuất
 
-## QS-25 (A) Sửa / xoá, quản lý sách
+## KL-25 (A) Sửa / xoá, quản lý sách
 
-- **Cần có:** QS-13, QS-10, QS-17, QS-19.
+- **Cần có:** KL-13, KL-10, KL-17, KL-19.
 - **Tài liệu:** https://api.flutter.dev/flutter/material/Dismissible-class.html
 - **Spec:**
   - "Sửa": dùng lại màn sửa nội dung và form ở chế độ sửa; giữ lịch sử chat.
@@ -11,12 +11,12 @@
 - **Pipeline:** chi tiết → Sửa → `updateNote`. Xoá → confirm → `deleteNote` + xoá file.
 - **Test:** pgTAP: xoá ghi chú mất chat, còn tag; xoá sách còn ghi chú bị từ chối. Widget: Hoàn tác giữ nguyên; xoá thật gọi xoá file.
 - **Code tại:** `src/lib/features/library/`, `src/lib/features/editor/`, `src/lib/db/notes_repo.dart`.
-- **Branch & PR:** làm trên branch `QS-25` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
-- **Report:** `docs/report/QS-25.md`
+- **Branch & PR:** làm trên branch `KL-25` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+- **Report:** `docs/report/KL-25.md`
 
-## QS-26 (B) Xuất Markdown / CSV
+## KL-26 (B) Xuất Markdown / CSV
 
-- **Cần có:** QS-12.
+- **Cần có:** KL-12.
 - **Tài liệu:** https://pub.dev/packages/share_plus · https://www.rfc-editor.org/rfc/rfc4180
 - **Spec:**
   - Menu "Xuất" → Markdown hoặc CSV, xuất **các ghi chú đang hiện**.
@@ -26,5 +26,5 @@
 - **Pipeline:** danh sách hiện tại → hàm xuất → file tạm → share.
 - **Test (`tests/export/export_test.dart`):** phẩy, ngoặc kép, xuống dòng parse lại đúng (gói `csv`, dev dependency); ô `=1+1` được vô hiệu; `problem` có đáp án; danh sách rỗng → "Không có gì để xuất".
 - **Code tại:** `src/lib/features/export/export.dart`, `tests/export/export_test.dart`.
-- **Branch & PR:** làm trên branch `QS-26` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
-- **Report:** `docs/report/QS-26.md`
+- **Branch & PR:** làm trên branch `KL-26` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+- **Report:** `docs/report/KL-26.md`

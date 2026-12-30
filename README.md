@@ -14,14 +14,14 @@ Mỗi ngày có 2 ticket trong `docs/plan/day-XX.md`:
 
 | Ticket | Người làm | Nhãn trong plan |
 |---|---|---|
-| Ticket đầu (số lẻ: QS-01, 03, 05…) | **Khang** | A |
-| Ticket thứ hai (số chẵn: QS-02, 04, 06…) | **Cương** | B |
+| Ticket đầu (số lẻ: KL-01, 03, 05…) | **Khang** | A |
+| Ticket thứ hai (số chẵn: KL-02, 04, 06…) | **Cương** | B |
 
 Muốn đổi hoặc làm hộ ticket của người kia thì nhắn nhau trước.
 
 ## 3. Cài đặt lần đầu
 - Flutter 3.50.1 trở lên, Android Studio, JDK 17, điện thoại Android hoặc máy ảo.
-- Docker Desktop và [Supabase CLI](https://supabase.com/docs/guides/local-development) (từ QS-02).
+- Docker Desktop và [Supabase CLI](https://supabase.com/docs/guides/local-development) (từ KL-02).
 
 ```powershell
 git clone https://github.com/khanghb2006/QuoteShelf.git
@@ -32,23 +32,23 @@ flutter pub get
 flutter run --dart-define-from-file=../.env
 ```
 
-Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env` (từ QS-15).
+Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env` (từ KL-15).
 
 ## 4. Làm một ticket
-1. `git switch main; git pull`, rồi `git switch -c QS-xx`.
+1. `git switch main; git pull`, rồi `git switch -c KL-xx`.
 2. Kiểm tra mục **Cần có** của ticket: ticket phụ thuộc đã vào `main` chưa.
-3. Dùng Claude Code: gõ `/ticket QS-xx`. Làm tay thì theo đúng các bước dưới.
-   - Viết `docs/spec/QS-xx.md` → người làm ticket duyệt → code.
-   - Viết test case vào `docs/test/QS-xx/` → duyệt → viết test.
-   - Viết `docs/report/QS-xx.md`.
-4. Commit `QS-xx : <tên>`, push, mở pull request. Người còn lại xem rồi merge.
+3. Dùng Claude Code: gõ `/ticket KL-xx`. Làm tay thì theo đúng các bước dưới.
+   - Viết `docs/spec/KL-xx.md` → người làm ticket duyệt → code.
+   - Viết test case vào `docs/test/KL-xx/` → duyệt → viết test.
+   - Viết `docs/report/KL-xx.md`.
+4. Commit `KL-xx : <tên>`, push, mở pull request. Người còn lại xem rồi merge.
 
 Agent khác Claude Code: đọc `AGENTS.md` và `.claude/skills/ticket/SKILL.md`.
 
 ## 5. Thư mục
 ```
 src/       project Flutter        tests/     test unit/widget
-docs/      spec, plan, report     supabase/  database và Edge Functions (tạo ở QS-02)
+docs/      spec, plan, report     supabase/  database và Edge Functions (tạo ở KL-02)
 .claude/   quyền, rules, agents, skills
 ```
 `.claude/settings.local.json` là của riêng từng người, không commit.
