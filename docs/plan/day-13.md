@@ -11,6 +11,7 @@
 - **Pipeline:** chi tiết → Sửa → `updateNote`. Xoá → confirm → `deleteNote` + xoá file.
 - **Test:** pgTAP: xoá ghi chú mất chat, còn tag; xoá sách còn ghi chú bị từ chối. Widget: Hoàn tác giữ nguyên; xoá thật gọi xoá file.
 - **Code tại:** `src/lib/features/library/`, `src/lib/features/editor/`, `src/lib/db/notes_repo.dart`.
+- **Branch & PR:** làm trên branch `QS-25` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-25.md`
 
 ## QS-26 (B) Xuất Markdown / CSV
@@ -25,4 +26,5 @@
 - **Pipeline:** danh sách hiện tại → hàm xuất → file tạm → share.
 - **Test (`tests/export/export_test.dart`):** phẩy, ngoặc kép, xuống dòng parse lại đúng (gói `csv`, dev dependency); ô `=1+1` được vô hiệu; `problem` có đáp án; danh sách rỗng → "Không có gì để xuất".
 - **Code tại:** `src/lib/features/export/export.dart`, `tests/export/export_test.dart`.
+- **Branch & PR:** làm trên branch `QS-26` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-26.md`

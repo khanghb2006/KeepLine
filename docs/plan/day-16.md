@@ -12,6 +12,7 @@
 - **Pipeline:** ảnh → chạy → so chuẩn → bảng → vá → chạy lại.
 - **Test:** bảng kết quả và chi phí dán vào report.
 - **Code tại:** `src/integration_test/ocr_accuracy_test.dart`, `src/test_assets/real/`.
+- **Branch & PR:** làm trên branch `QS-31` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-31.md`
 
 ## QS-32 (B) Build release + README + chính sách riêng tư
@@ -27,4 +28,5 @@
 - **Pipeline:** build → deploy → cài → checklist.
 - **Test:** mọi test pass, `flutter analyze` sạch, APK không chứa khoá Gemini hay `service_role`.
 - **Code tại:** `README.md`, `docs/privacy.md`, `.gitignore`.
+- **Branch & PR:** làm trên branch `QS-32` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-32.md`

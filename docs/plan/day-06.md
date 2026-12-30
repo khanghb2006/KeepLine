@@ -18,6 +18,7 @@
   3. `["Xong rồi.", "Câu mới"]` → xuống dòng.
   4. Rỗng → `""`.
 - **Code tại:** `src/lib/features/editor/edit_content_page.dart`, `join_lines.dart`.
+- **Branch & PR:** làm trên branch `QS-11` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-11.md`
 
 ## QS-12 (B) Lọc theo loại / tag / sách / tác giả
@@ -30,4 +31,5 @@
 - **Pipeline:** filter state ở Home → `searchNotes(q, type, tagIds, bookId, author)` → `rpc`.
 - **Test:** (pgTAP) lọc loại; tag A; tag A+B; sách; tác giả; tag + từ khoá; không có kết quả.
 - **Code tại:** `src/lib/features/search/filter_sheet.dart`, `supabase/migrations/`, `supabase/tests/filter_test.sql`.
+- **Branch & PR:** làm trên branch `QS-12` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-12.md`

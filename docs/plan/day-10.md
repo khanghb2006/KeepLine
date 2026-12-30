@@ -13,6 +13,7 @@
 - **Pipeline:** ảnh → `LlmClient` → `parseSolution` → xem/sửa → `NoteDraft{content: đề, answer: đáp án}` → lưu.
 - **Test (`tests/ai/parse_solution_test.dart`):** đủ 2 thẻ; thiếu thẻ; thẻ không đóng; có LaTeX chứa `<`, `>`. Widget: lưu xong chi tiết hiện đủ đề + đáp án.
 - **Code tại:** `src/lib/features/ai/solve.dart`, `solve_page.dart`.
+- **Branch & PR:** làm trên branch `QS-19` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-19.md`
 
 ## QS-20 (B) Lưu câu trả lời từ chat
@@ -26,4 +27,5 @@
 - **Pipeline:** message → menu → form QS-13 hoặc `updateNote`.
 - **Test:** unit: nối thêm giữ đáp án cũ; tìm kiếm thấy đáp án mới. Widget: lưu thành ghi chú mới → Home tăng 1; thay đáp án có xác nhận.
 - **Code tại:** `src/lib/features/ai/chat_page.dart`, `src/lib/db/notes_repo.dart`, `tests/ai/save_reply_test.dart`.
+- **Branch & PR:** làm trên branch `QS-20` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-20.md`

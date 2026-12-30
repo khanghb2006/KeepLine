@@ -89,9 +89,9 @@ Web, iOS, ảnh trích dẫn, gợi ý tag bằng AI, offline, widget, xuất No
 Nếu hết thời gian đồ án: bỏ QS-29, QS-30 (đổi gói bằng tay) là vẫn demo đủ.
 
 ## Quy trình mỗi ticket
-1. Làm theo Spec/Pipeline trong file ngày.
+1. Tạo branch `QS-xx` từ `main`, rồi làm theo Spec/Pipeline trong file ngày.
 2. Chạy phần **Test**; `flutter analyze` sạch. Test tự động không gọi Gemini hay Play thật.
 3. Viết `docs/report/QS-xx.md` theo [mẫu](../report/TEMPLATE.md).
-4. Commit riêng: `QS-xx : <tên>`.
+4. Commit riêng: `QS-xx : <tên>`, push branch, mở PR vào `main` để người còn lại duyệt.
 
 Lưu ý từ QS-01: import `package:material_ui/material_ui.dart`; thêm gói bằng `flutter pub add`. `drift`, `drift_flutter`, `drift_dev`, `build_runner` không còn dùng → gỡ ở QS-04.

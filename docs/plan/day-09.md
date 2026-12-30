@@ -13,6 +13,7 @@
 - **Pipeline:** ảnh → `LlmClient` → Markdown → xem trước/sửa → `NoteDraft` → lưu.
 - **Test:** widget test với `LlmClient` giả: kết quả hiện ở xem trước; lỗi `quota`, `busy` hiện đúng thông báo; Huỷ không chuyển màn. Thủ công: 3 ảnh (toán in, hoá, chữ viết tay trên bảng), dán kết quả vào report.
 - **Code tại:** `src/lib/features/ai/transcribe.dart`, `src/lib/features/editor/edit_content_page.dart`.
+- **Branch & PR:** làm trên branch `QS-17` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-17.md`
 
 ## QS-18 (B) Chat với trợ lý
@@ -28,4 +29,5 @@
 - **Pipeline:** câu hỏi → function → ghi chú + lịch sử → Gemini → lưu 2 message → app cập nhật.
 - **Test:** (Deno) request có ghi chú và lịch sử đúng thứ tự; `noteId` của người khác bị từ chối và không tốn lượt; Gemini lỗi → không lưu, hoàn lượt. Widget: lỗi thì câu hỏi còn trong ô nhập.
 - **Code tại:** `src/lib/features/ai/chat_page.dart`, `supabase/functions/ai/`.
+- **Branch & PR:** làm trên branch `QS-18` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-18.md`

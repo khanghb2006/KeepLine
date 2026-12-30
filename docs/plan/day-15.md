@@ -12,6 +12,7 @@
 - **Pipeline:** mua → `purchaseStream` → gửi token → máy chủ xác nhận → `completePurchase` → tải lại `profiles`.
 - **Test:** thủ công bằng tài khoản license tester: mua, huỷ giữa chừng, khôi phục. Widget: các trạng thái hiện đúng.
 - **Code tại:** `src/lib/features/account/billing.dart`, `src/android/src/build.gradle.kts`.
+- **Branch & PR:** làm trên branch `QS-29` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-29.md`
 
 ## QS-30 (B) Máy chủ xác minh giao dịch
@@ -25,4 +26,5 @@
 - **Pipeline:** token → Play API → cập nhật `profiles`.
 - **Test:** (Deno, giả Play API) token hợp lệ → pro; hết hạn/giả → giữ free; token đã dùng ở tài khoản khác bị từ chối; thông báo không xác thực bị bỏ.
 - **Code tại:** `supabase/functions/verify-purchase/`, `supabase/functions/play-notify/`, `supabase/migrations/`.
+- **Branch & PR:** làm trên branch `QS-30` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-30.md`

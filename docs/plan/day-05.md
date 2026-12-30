@@ -13,6 +13,7 @@
 - **Pipeline:** `OcrLine[]` → `selected: Set<int>` → tap/drag → hit-test → "Tiếp".
 - **Test:** unit `imageRectToScreen` (ảnh 1000×2000 trong khung 500×500); unit hit-test trong/ngoài; widget: 3 dòng được chọn sẵn → chạm dòng 2 → "Tiếp" trả dòng 1 và 3.
 - **Code tại:** `src/lib/features/select/select_page.dart`, `geometry.dart`, `tests/select/geometry_test.dart`.
+- **Branch & PR:** làm trên branch `QS-09` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-09.md`
 
 ## QS-10 (B) Tag
@@ -26,4 +27,5 @@
 - **Pipeline:** `watchTags()` → chips → `onChanged(Set<int>)` → `setNoteTags`.
 - **Test:** pgTAP: "Động lực" và "động lực" không tạo hai tag. Widget: tag mới được chọn; chọn 2 chip trả 2 id.
 - **Code tại:** `src/lib/features/library/tag_picker.dart`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`.
+- **Branch & PR:** làm trên branch `QS-10` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-10.md`

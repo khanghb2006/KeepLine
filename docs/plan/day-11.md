@@ -11,6 +11,7 @@
 - **Pipeline:** ảnh → `processImage` → lọc `isValidIsbn13` → trả ISBN về form.
 - **Test (`tests/books/isbn_test.dart`):** `9780306406157` hợp lệ; đổi 1 số, 12 số, có chữ → không. Thủ công: quét bìa sau một cuốn sách.
 - **Code tại:** `src/lib/features/books/isbn.dart`, `src/lib/features/editor/save_form_page.dart`.
+- **Branch & PR:** làm trên branch `QS-21` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-21.md`
 
 ## QS-22 (B) Tra sách theo ISBN
@@ -24,4 +25,5 @@
 - **Pipeline:** ISBN → cache → Open Library → Google Books → form.
 - **Test (`tests/books/lookup_test.dart`, `MockClient`):** nguồn 1 ra; nguồn 1 rỗng → nguồn 2; cả hai rỗng, timeout, 500 → `null`; có trong DB → 0 request.
 - **Code tại:** `src/lib/features/books/lookup.dart`, `tests/books/lookup_test.dart`.
+- **Branch & PR:** làm trên branch `QS-22` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-22.md`

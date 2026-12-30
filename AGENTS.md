@@ -28,7 +28,9 @@ flutter test .
 
 ## Quy trình
 - Làm theo ticket trong `docs/plan/day-XX.md`; xong thì viết `docs/report/QS-xx.md`.
+- Mỗi ticket một branch trùng mã ticket. Trước khi viết spec: `git switch main; git pull; git switch -c QS-xx`.
 - Một ticket một commit: `QS-xx : <tên>`.
+- Code xong: commit, push branch, mở PR vào `main`; người còn lại duyệt rồi mới merge. Không commit thẳng lên `main`.
 - Không thêm dòng `Co-Authored-By` hay "Generated with …" vào commit message và mô tả PR.
 - Không nói "xong" khi chưa chạy analyze và test.
 - Viết ít code nhất đủ dùng; không thêm gói khi vài dòng làm được.
@@ -48,6 +50,7 @@ flutter test .
 Mẫu file:
 ```
 # Spec QS-xx — <tên ticket>
+- Branch: `QS-xx` (tạo từ `main`); xong thì mở PR để duyệt
 - Mục tiêu: người dùng làm được gì
 - File sẽ thêm / sửa
 - Hàm, class chính: chữ ký và nhiệm vụ

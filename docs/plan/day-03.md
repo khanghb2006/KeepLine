@@ -13,6 +13,7 @@
 - **Pipeline:** Home → bottom sheet → `pickImage` → `PhotoActionPage(path)`.
 - **Test:** thủ công: chụp OK, chọn thư viện OK, huỷ không lỗi. Widget test: bấm FAB thấy 2 lựa chọn; `PhotoActionPage` có đủ 3 nút.
 - **Code tại:** `src/lib/features/capture/capture_sheet.dart`, `photo_action_page.dart`, `src/ios/Runner/Info.plist`.
+- **Branch & PR:** làm trên branch `QS-05` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-05.md`
 
 ## QS-06 (B) Tìm kiếm không dấu trên Postgres
@@ -27,4 +28,5 @@
 - **Pipeline:** query → `rpc('search_notes')` → danh sách.
 - **Test:** (pgTAP) "nghi luan" và "nghị" ra "Nghị luận xã hội"; "duong di" ra "Đường đi"; chữ chỉ có trong `answer` vẫn ra; "100%" không lỗi; không thấy ghi chú của người khác.
 - **Code tại:** `supabase/migrations/`, `supabase/tests/search_test.sql`, `src/lib/db/notes_repo.dart`.
+- **Branch & PR:** làm trên branch `QS-06` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-06.md`

@@ -13,6 +13,7 @@
 - **Pipeline:** ảnh → Storage → `rpc('save_note')` → Home, SnackBar "Đã lưu".
 - **Test:** pgTAP: lỗi giữa chừng không để lại dữ liệu; 2 ghi chú cùng sách → 1 dòng `books`; B không đọc được ảnh của A. Integration: cả luồng với ảnh mẫu.
 - **Code tại:** `src/lib/features/editor/save_form_page.dart`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`, `src/integration_test/full_flow_test.dart`.
+- **Branch & PR:** làm trên branch `QS-13` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-13.md`
 
 ## QS-14 (B) Hiển thị Markdown + LaTeX
@@ -28,4 +29,5 @@
 - **Pipeline:** `content` → `RichContent` → màn hình.
 - **Test (`tests/render/rich_content_test.dart`):** dựng được phân số, căn, tích phân, chỉ số hoá học (`H_2SO_4`), mũi tên phản ứng có điều kiện (`\xrightarrow{t^\circ}`); LaTeX thiếu ngoặc không ném lỗi; text có ký hiệu `$` đơn lẻ vẫn hiện.
 - **Code tại:** `src/lib/features/render/rich_content.dart`, `src/lib/features/library/note_detail_page.dart`.
+- **Branch & PR:** làm trên branch `QS-14` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-14.md`

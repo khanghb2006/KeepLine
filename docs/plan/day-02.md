@@ -12,6 +12,7 @@
 - **Pipeline:** Google Sign-In → ID token → Supabase Auth → Home.
 - **Test:** thủ công: đăng nhập, tắt mở app vẫn còn phiên, đăng xuất, huỷ giữa chừng không lỗi. Widget test với auth giả: đúng màn theo trạng thái.
 - **Code tại:** `src/lib/features/auth/`, `src/lib/main.dart`, `.env.example`.
+- **Branch & PR:** làm trên branch `QS-03` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-03.md`
 
 ## QS-04 (B) Danh sách và chi tiết
@@ -27,4 +28,5 @@
 - **Pipeline:** `NoteRepository` → `StreamBuilder` → `ListView.builder` → `NoteDetailPage(noteId)`.
 - **Test:** widget: rỗng; 1 ghi chú; chạm thấy chi tiết; `problem` hiện đáp án; lỗi mạng hiện Thử lại.
 - **Code tại:** `src/lib/db/notes_repo.dart`, `src/lib/features/library/`, `tests/library/`.
+- **Branch & PR:** làm trên branch `QS-04` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-04.md`

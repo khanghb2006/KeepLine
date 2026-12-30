@@ -18,6 +18,7 @@
 - **Pipeline:** app → `functions.invoke` → kiểm đăng nhập + quota → Gemini → `{text, remaining}`.
 - **Test:** (Deno test, giả `fetch`) body đúng; chưa đăng nhập → 401; ảnh quá lớn → từ chối, không gọi Gemini; lỗi Gemini ra đúng mã. Thủ công: một lượt thật.
 - **Code tại:** `supabase/functions/ai/`, `src/lib/features/ai/llm_client.dart`.
+- **Branch & PR:** làm trên branch `QS-15` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-15.md`
 
 ## QS-16 (B) Giới hạn lượt AI mỗi ngày
@@ -34,4 +35,5 @@
 - **Pipeline:** `ai` function → `consume_ai` → Gemini → (lỗi thì `refund_ai`).
 - **Test:** (pgTAP) free được 5, lần 6 bị chặn; pro được 10; hết hạn pro về 5; qua ngày mới reset; người dùng thường không gọi được `consume_ai`/`refund_ai` và không sửa được `ai_usage`.
 - **Code tại:** `supabase/migrations/`, `supabase/tests/quota_test.sql`, `supabase/functions/ai/`, `src/lib/features/ai/quota_badge.dart`.
+- **Branch & PR:** làm trên branch `QS-16` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/QS-16.md`
