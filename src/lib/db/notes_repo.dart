@@ -7,7 +7,7 @@ const notePageSize = 30;
 /// All library operations run under the caller's session.
 abstract interface class NoteRepository {
   Stream<List<Note>> watchNotes({int offset = 0});
-
+  Stream<List<Note>> searchNotes(String q, {int offset = 0});
   Future<Note?> getNote(String id);
   Future<Note> addNote(Map<String, dynamic> fields);
   Future<Note> updateNote(String id, Map<String, dynamic> fields);
@@ -55,6 +55,16 @@ class SupabaseNoteRepository implements NoteRepository {
   @override
   Stream<List<Note>> watchNotes({int offset = 0}) =>
       _page(_client.from('notes').select(_columns), offset);
+
+  @override
+  Stream<List<Note>> searchNotes(String q, {int offset = 0}) {
+    final term = q.trim();
+    if (term.isEmpty) return watchNotes(offset: offset);
+    return _page(
+      _client.rpc<PostgrestList>('search_notes', params: {'q': term}),
+      offset,
+    );
+  }
 
   @override
   Future<Note?> getNote(String id) async {
