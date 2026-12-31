@@ -12,6 +12,6 @@ Widget test dùng `HomePage` với repository giả và `pick` giả; không m�
 | 5 | biên: huỷ camera / thư viện | `pick` trả `null` | ở lại Home, không có SnackBar |
 | 6 | lỗi camera | `pick` ném `PlatformException` | SnackBar "Không mở được camera", không crash |
 | 7 | lỗi thư viện | như trên, nguồn thư viện | SnackBar "Không mở được thư viện ảnh" |
-| 8 | nút chưa nối | ở `PhotoActionPage`, bấm "Lấy chữ" | SnackBar "Chức năng đang làm" |
+| 8 | nút chưa nối | ở `PhotoActionPage`, bấm "Đọc công thức" | SnackBar "Chức năng đang làm" |
 
 Không test tự động (thử trên máy thật): chụp và chọn ảnh thật, từ chối quyền, hiện ảnh. Dòng "Không mở được ảnh" cũng để thử tay vì đọc file trong widget test không ổn định.

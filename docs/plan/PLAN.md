@@ -10,13 +10,13 @@ Mốc: **hết ngày 7** dùng được luồng lấy chữ; **hết ngày 10** 
 | Phần | Công cụ |
 |---|---|
 | App | Flutter (Android trước) |
-| Đăng nhập, database, lưu ảnh, máy chủ | Supabase (Auth, Postgres, Storage, Edge Functions) |
+| Đăng nhập, database, máy chủ | Supabase (Auth, Postgres, Edge Functions) |
 | AI | Gemini `gemini-3.8-flash`, gọi **chỉ từ Edge Function** |
 | OCR chữ | ML Kit trên máy |
 | Thanh toán | Google Play Billing |
 
 ```
-App Flutter ──> Supabase Auth / Postgres (RLS) / Storage
+App Flutter ──> Supabase Auth / Postgres (RLS)
       └──────> Edge Function "ai" ──> Gemini
 ```
 
@@ -29,7 +29,7 @@ App Flutter ──> Supabase Auth / Postgres (RLS) / Storage
 Hai con số của Pro là **đề xuất**, chỉnh trong bảng `plan_limits`, không cần sửa code.
 
 ## Chi phí cần biết
-- Supabase gói miễn phí chỉ có khoảng 500 MB database và 1 GB file **cho cả dự án**, tức chưa đủ 0.5 GB cho quá vài người. Khi có người dùng thật phải lên gói Pro ($25/tháng, kiểm tra hạn mức hiện tại).
+- Supabase gói miễn phí chỉ có khoảng 500 MB database **cho cả dự án**, tức chưa đủ 0.5 GB cho một người dùng hết hạn mức. Khi có người dùng thật phải lên gói Pro ($25/tháng, kiểm tra hạn mức hiện tại).
 - Gemini từ 1/1/2027: $1.50 / $7.50 mỗi 1M token vào/ra. Ước tính thô ~$0.01 mỗi lượt có ảnh: một người free dùng hết lượt ~$1.5/tháng; một người pro ~$3/tháng. KL-31 đo lại.
 - Gói miễn phí của Gemini cho phép Google dùng nội dung để cải thiện sản phẩm → người dùng thật thì bật trả phí.
 
@@ -39,6 +39,7 @@ Hai con số của Pro là **đề xuất**, chỉnh trong bảng `plan_limits`,
 | State, điều hướng | `setState`/`StreamBuilder`, `Navigator.push` | Riverpod khi state chia sẻ nhiều |
 | Offline | Không. Chỉ OCR chạy được khi mất mạng | Thêm cache khi người dùng cần |
 | Dữ liệu | Một bảng `notes` có cột `type` | |
+| Ảnh | Không lưu; chỉ dùng tạm để lấy chữ. Cột `notes.image_path` để trống | Khi người dùng cần xem lại ảnh gốc |
 | Tìm kiếm | `unaccent` trong Postgres | Index `pg_trgm` khi chậm |
 | Trợ lý | Chat theo một ghi chú, không tool | Tìm trong thư viện khi cần |
 | Streaming | Không | Khi người dùng thấy chờ lâu |
@@ -64,7 +65,7 @@ AGENTS.md       quy tắc chung cho agent
 | [4](day-04.md) | KL-07 OCR ra danh sách dòng + bbox | KL-08 Màn tìm kiếm |
 | [5](day-05.md) | KL-09 Màn chọn dòng trên ảnh | KL-10 Tag |
 | [6](day-06.md) | KL-11 Màn sửa nội dung | KL-12 Lọc theo loại / tag / sách / tác giả |
-| [7](day-07.md) | KL-13 Form nguồn + lưu trọn luồng (kèm ảnh) | KL-14 Hiển thị Markdown + LaTeX |
+| [7](day-07.md) | KL-13 Form nguồn + lưu trọn luồng | KL-14 Hiển thị Markdown + LaTeX |
 | [8](day-08.md) | KL-15 Edge Function `ai` gọi Gemini + LlmClient | KL-16 Giới hạn lượt AI mỗi ngày |
 | [9](day-09.md) | KL-17 Đọc công thức từ ảnh | KL-18 Chat với trợ lý |
 | [10](day-10.md) | KL-19 Giải đề → bài "đề + đáp án" | KL-20 Lưu câu trả lời từ chat |

@@ -1,17 +1,19 @@
 # Ngày 7 — Lưu trọn luồng
 
-## KL-13 (A) Form nguồn + lưu trọn luồng (kèm ảnh)
+## KL-13 (A) Form nguồn + lưu trọn luồng
 
 - **Cần có:** KL-11, KL-10, KL-04.
-- **Tài liệu:** https://supabase.com/docs/guides/storage · https://supabase.com/docs/guides/storage/security/access-control
+- **Tài liệu:** https://supabase.com/docs/guides/database/functions
 - **Spec:**
-  - Bucket riêng tư `notes`, đường dẫn `<user_id>/<uuid>.jpg`; policy: mỗi người chỉ đọc/ghi thư mục của mình; giới hạn 2 MB mỗi file.
-  - Ảnh đã thu nhỏ ở KL-05 (2048 px) được tải lên khi lưu.
+  - **Không lưu ảnh:** không dùng Storage, `image_path` để trống.
+  - **Ghi chú mới:** mở form nguồn rồi lưu.
+  - **Thêm vào ghi chú cũ:** chọn ghi chú từ danh sách; chữ mới nối vào cuối `content`, cách một dòng trống; giữ nguyên nguồn và tag; không mở form.
+  - Màn chi tiết có nút **Thêm từ ảnh**: đi cùng luồng chụp → chọn dòng → sửa, rồi nối thẳng vào ghi chú đang mở.
   - Form: tiêu đề, sách (gợi ý từ sách đã lưu), tác giả, trang, `TagPicker`; không bắt buộc. Nút "Quét ISBN" để tắt (KL-21).
-  - Nhận `NoteDraft{type, content, answer?, imagePath?}`, dùng chung cho chữ, công thức, giải đề.
-  - "Lưu" gọi một hàm SQL `save_note` (sách + ghi chú + tag trong một transaction). Lỗi thì xoá ảnh vừa tải lên và giữ nguyên form.
-- **Pipeline:** ảnh → Storage → `rpc('save_note')` → Home, SnackBar "Đã lưu".
-- **Test:** pgTAP: lỗi giữa chừng không để lại dữ liệu; 2 ghi chú cùng sách → 1 dòng `books`; B không đọc được ảnh của A. Integration: cả luồng với ảnh mẫu.
+  - Nhận `NoteDraft{type, content, answer?}`, dùng chung cho chữ, công thức, giải đề.
+  - "Lưu" gọi một hàm SQL `save_note` (sách + ghi chú + tag trong một transaction). Lỗi thì giữ nguyên form.
+- **Pipeline:** text → ghi chú mới: form → `rpc('save_note')`; ghi chú cũ: nối `content` → `updateNote` → SnackBar "Đã lưu".
+- **Test:** pgTAP: lỗi giữa chừng không để lại dữ liệu; 2 ghi chú cùng sách → 1 dòng `books`. Widget: thêm vào ghi chú cũ giữ nội dung cũ và nối chữ mới ở cuối. Integration: cả luồng với ảnh mẫu.
 - **Code tại:** `src/lib/features/editor/save_form_page.dart`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`, `src/integration_test/full_flow_test.dart`.
 - **Branch & PR:** làm trên branch `KL-13` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-13.md`

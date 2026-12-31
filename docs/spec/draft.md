@@ -18,6 +18,8 @@ App mobile giúp biến những gì chụp được (trang sách, bảng trên l
    - **Giải đề** (AI).
 2. **Chọn phần cần lấy:** Mặc định lấy toàn bộ trang. Quẹt hoặc chạm vào các dòng trên ảnh để bỏ chọn / chọn lại.
 3. **Sửa nội dung:** Chỉnh lại nếu đọc sai, có xem trước công thức.
+   - Chữ đã lấy được đưa vào một **ghi chú mới**, hoặc **thêm vào ghi chú cũ** (mở ghi chú rồi chụp/chọn thêm ảnh cũng được).
+   - **Không lưu ảnh:** ảnh chỉ dùng tạm để lấy nội dung, app chỉ lưu chữ.
 4. **Công thức toán và hoá:** Ảnh chụp bảng, vở, sách được chuyển thành văn bản kèm công thức LaTeX (hiển thị đúng dạng công thức), lưu và copy lại được.
 5. **Trợ lý AI (mini agent):** Hỏi đáp về nội dung đã lấy từ ảnh: giải thích, tóm tắt, dịch, gợi ý ý viết…
 6. **Giải đề và lưu thành bài:** Chụp đề → trợ lý giải → xem lại, sửa → lưu thành một bài gồm **đề + đáp án**.
@@ -34,7 +36,7 @@ Người dùng đăng nhập bằng Google. Không cần nhập khoá API: máy 
 | | Miễn phí | Pro: 125.000đ (~5 USD)/tháng |
 |---|---|---|
 | Lượt hỏi AI mỗi ngày | 5 | 10 (đề xuất) |
-| Dung lượng lưu trữ (câu hay, tài liệu học tập, ảnh) | 0.5 GB | 5 GB (đề xuất) |
+| Dung lượng lưu trữ (câu hay, tài liệu học tập; chỉ tính chữ) | 0.5 GB | 5 GB (đề xuất) |
 | Lấy chữ từ ảnh (OCR) | Không giới hạn | Không giới hạn |
 
 - Một lượt = một lần đọc công thức, một lần giải đề, hoặc một câu hỏi trợ lý. Reset lúc 0 giờ (giờ Việt Nam). Gọi lỗi không mất lượt.
@@ -60,7 +62,7 @@ Người dùng đăng nhập bằng Google. Không cần nhập khoá API: máy 
 | App mobile | Flutter (Android trước) |
 | Chụp / chọn ảnh | `image_picker`; ML Kit Document Scanner |
 | OCR chữ thường | Google ML Kit Text Recognition (trên máy, miễn phí) |
-| Đăng nhập, database, lưu ảnh, máy chủ | Supabase (Auth, Postgres, Storage, Edge Functions) |
+| Đăng nhập, database, máy chủ | Supabase (Auth, Postgres, Edge Functions) |
 | Đọc công thức, giải đề, chat | Gemini (`gemini-3.8-flash`), gọi từ Edge Function |
 | Hiển thị Markdown + LaTeX | `gpt_markdown` (hoặc `flutter_math_fork`) |
 | Thanh toán | Google Play Billing |
@@ -68,7 +70,7 @@ Người dùng đăng nhập bằng Google. Không cần nhập khoá API: máy 
 
 ## Luồng chính
 
-1. **Lấy chữ:** Chụp → OCR → chọn dòng → sửa → nguồn và tag → lưu.
+1. **Lấy chữ:** Chụp → OCR → chọn dòng → sửa → ghi chú mới (nguồn và tag) hoặc thêm vào ghi chú cũ → lưu.
 2. **Công thức:** Chụp → AI đọc → xem trước, sửa → nguồn và tag → lưu.
 3. **Giải đề:** Chụp → AI chép đề và giải → xem, sửa → lưu thành bài (đề + đáp án).
 4. **Hỏi đáp:** Mở một ghi chú → hỏi trợ lý → lưu câu trả lời nếu cần.
@@ -78,6 +80,6 @@ Người dùng đăng nhập bằng Google. Không cần nhập khoá API: máy 
 - OCR có thể đọc sai dấu tiếng Việt. ML Kit **không đọc được công thức**, phần đó phải dùng AI.
 - AI có thể đọc sai công thức hoặc **giải sai**: luôn cho xem và sửa trước khi lưu, ghi rõ "đáp án do AI tạo".
 - Lưu, tìm và các tính năng AI cần mạng; ảnh và nội dung được gửi tới Google. Phải báo người dùng.
-- Chi phí: 0.5 GB mỗi người vượt xa gói miễn phí của Supabase khi đông người dùng; mỗi lượt AI đều tốn tiền, kể cả của người dùng miễn phí.
+- Chi phí: 0.5 GB mỗi người vượt gói miễn phí của Supabase nếu nhiều người dùng hết hạn mức; mỗi lượt AI đều tốn tiền, kể cả của người dùng miễn phí.
 - Giới hạn lượt và dung lượng phải kiểm ở máy chủ.
 - Tách câu khi đoạn văn bị ngắt dòng hoặc ngắt giữa hai trang.
