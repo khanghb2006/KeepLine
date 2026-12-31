@@ -41,7 +41,9 @@ Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env`
    - Viết `docs/spec/KL-xx.md` → người làm ticket duyệt → code.
    - Viết test case vào `docs/test/KL-xx/` → duyệt → viết test.
    - Viết `docs/report/KL-xx.md`.
-4. Commit `KL-xx : <tên>`, push, mở pull request. Người còn lại xem rồi merge.
+4. Commit `KL-xx : <tên>`, push, mở pull request. CI xanh và người còn lại duyệt rồi mới merge.
+
+CI ([ci.yml](.github/workflows/ci.yml)) chạy trên mọi PR vào `main`: job `flutter` (analyze, test, build APK debug — tải được ở trang lượt chạy) và job `database` (migrations, test RLS).
 
 Agent khác Claude Code: đọc `AGENTS.md` và `.claude/skills/ticket/SKILL.md`.
 
