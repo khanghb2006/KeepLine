@@ -5,6 +5,7 @@
 *.jks
 *.keystore
 key.properties
+.secret
 
 # Riêng của từng máy
 .claude/settings.local.json

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'db/auth_service.dart';
 import 'db/notes_repo.dart';
+import 'features/auth/login_page.dart';
 import 'features/library/home_page.dart';
 
 Future<void> main() async {
@@ -13,29 +15,35 @@ Future<void> main() async {
     return;
   }
   await Supabase.initialize(url: url, publishableKey: key);
-  runApp(MyApp(client: Supabase.instance.client));
+  final client = Supabase.instance.client;
+  runApp(
+    MyApp(
+      auth: SupabaseAuthService(
+        client.auth,
+        webClientId: const String.fromEnvironment('GOOGLE_WEB_CLIENT_ID'),
+      ),
+      repository: SupabaseNoteRepository(client),
+    ),
+  );
 }
 
 /// Scope the navigator and all its routes to the current account.
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, this.client, this.repository});
+  const MyApp({super.key, this.auth, this.repository});
 
-  final SupabaseClient? client;
+  final AuthService? auth;
   final NoteRepository? repository;
 
   @override
   Widget build(BuildContext context) {
-    final db = client;
-    if (db == null) return _app(repository);
-    final repo = SupabaseNoteRepository(db);
+    final service = auth;
+    if (service == null) return _app(repository);
     return StreamBuilder<String?>(
-      initialData: db.auth.currentUser?.id,
-      stream: db.auth.onAuthStateChange
-          .map((event) => event.session?.user.id)
-          .distinct(),
+      initialData: service.currentUserId,
+      stream: service.userIdChanges,
       builder: (context, snapshot) {
         final uid = snapshot.data;
-        return _app(uid == null ? null : repo, key: ValueKey(uid));
+        return _app(uid == null ? null : repository, key: ValueKey(uid));
       },
     );
   }
@@ -45,10 +53,11 @@ class MyApp extends StatelessWidget {
     title: 'Sổ Câu Hay',
     theme: ThemeData(colorSchemeSeed: Colors.indigo),
     home: repo == null
-        ? Scaffold(
-            appBar: AppBar(title: const Text('Sổ Câu Hay')),
-            body: const Center(child: Text('Đăng nhập để xem thư viện')),
-          )
-        : HomePage(repository: repo, key: ObjectKey(repo)),
+        ? LoginPage(auth: auth)
+        : HomePage(
+            repository: repo,
+            onSignOut: auth?.signOut,
+            key: ObjectKey(repo),
+          ),
   );
 }
