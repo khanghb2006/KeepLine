@@ -7,9 +7,9 @@
 - **Spec:**
   - `joinLines(List<String>)`: nối bằng khoảng trắng; dòng kết thúc `-` thì bỏ `-` và nối liền; kết thúc `.!?:` thì xuống dòng.
   - `TextField` nhiều dòng, sửa tự do; nút "Gộp đoạn / Giữ ngắt dòng" (mặc định gộp).
-  - Ảnh gốc thu nhỏ phía trên, chạm để xem lớn.
+  - Ảnh vừa chụp/chọn (file tạm, không lưu) thu nhỏ phía trên, chạm để xem lớn.
   - Chọn loại lưu: **Câu hay** (mặc định) hoặc **Ghi chú**.
-  - "Tiếp" → KL-13; tắt khi text rỗng.
+  - "Tiếp" → chọn **Ghi chú mới** hoặc **Thêm vào ghi chú cũ** (KL-13); tắt khi text rỗng.
   - Màn này nhận `String` ban đầu (không phụ thuộc OCR) để KL-17, KL-19, KL-25 dùng lại.
 - **Pipeline:** `OcrLine[]` → `joinLines` → `EditContentPage(initialText)` → text cuối.
 - **Test (`tests/editor/join_lines_test.dart`):**

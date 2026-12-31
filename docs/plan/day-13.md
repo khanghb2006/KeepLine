@@ -6,10 +6,10 @@
 - **Tài liệu:** https://api.flutter.dev/flutter/material/Dismissible-class.html
 - **Spec:**
   - "Sửa": dùng lại màn sửa nội dung và form ở chế độ sửa; giữ lịch sử chat.
-  - "Xoá" có xác nhận; vuốt xoá kèm Hoàn tác 5 giây, hết giờ mới xoá thật (dòng DB **và file trong Storage**, để trả lại dung lượng).
+  - "Xoá" có xác nhận; vuốt xoá kèm Hoàn tác 5 giây, hết giờ mới xoá thật.
   - Màn "Sách": số ghi chú; đổi tên/tác giả; chỉ xoá sách không còn ghi chú.
-- **Pipeline:** chi tiết → Sửa → `updateNote`. Xoá → confirm → `deleteNote` + xoá file.
-- **Test:** pgTAP: xoá ghi chú mất chat, còn tag; xoá sách còn ghi chú bị từ chối. Widget: Hoàn tác giữ nguyên; xoá thật gọi xoá file.
+- **Pipeline:** chi tiết → Sửa → `updateNote`. Xoá → confirm → `deleteNote`.
+- **Test:** pgTAP: xoá ghi chú mất chat, còn tag; xoá sách còn ghi chú bị từ chối. Widget: Hoàn tác giữ nguyên; hết giờ thì gọi `deleteNote`.
 - **Code tại:** `src/lib/features/library/`, `src/lib/features/editor/`, `src/lib/db/notes_repo.dart`.
 - **Branch & PR:** làm trên branch `KL-25` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-25.md`
