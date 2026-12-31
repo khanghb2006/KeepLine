@@ -8,3 +8,6 @@ dev_dependencies:
     sdk: flutter
   quoteshelf:
     path: ../src
+
+flutter:
+  uses-material-design: true
