@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Cần camera để chụp trang sách, bảng hoặc đề bài.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Cần thư viện ảnh để chọn ảnh có sẵn.</string>
 </dict>
 </plist>

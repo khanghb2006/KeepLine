@@ -2,16 +2,25 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../db/note.dart';
 import '../../db/notes_repo.dart';
+import '../capture/capture_sheet.dart';
 import 'note_detail_page.dart';
 
 /// Shows the library for a single account.
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.repository, this.onSignOut});
+  const HomePage({
+    super.key,
+    required this.repository,
+    this.onSignOut,
+    this.pick = pickPhoto,
+  });
 
   final NoteRepository repository;
 
   /// Shows the sign-out button when given.
   final VoidCallback? onSignOut;
+
+  /// Replaced by a fake in tests.
+  final PickPhoto pick;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -28,6 +37,11 @@ class HomePage extends StatelessWidget {
     ),
     body: SafeArea(
       child: _Library(key: ObjectKey(repository), repository: repository),
+    ),
+    floatingActionButton: FloatingActionButton(
+      tooltip: 'Thêm ảnh',
+      onPressed: () => startCapture(context, pick: pick),
+      child: const Icon(Icons.add),
     ),
   );
 }
