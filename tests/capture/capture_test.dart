@@ -104,7 +104,7 @@ void main() {
 
   testWidgets('8 an unwired action says it is not ready', (tester) async {
     await choose(tester, 'Chụp ảnh');
-    await tester.tap(find.text('Lấy chữ'));
+    await tester.tap(find.text('Đọc công thức'));
     await tester.pump();
     expect(find.text('Chức năng đang làm'), findsOneWidget);
   });

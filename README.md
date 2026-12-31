@@ -1,4 +1,4 @@
-# Sổ Câu Hay (QuoteShelf)
+# KeepLine
 
 App Android: chụp ảnh → lấy chữ, đọc công thức hoặc giải đề bằng AI → lưu, tìm và dùng lại.
 Flutter + Supabase + Gemini. **Người mới (hoặc agent) đọc file này trước.**
@@ -41,7 +41,7 @@ Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env`
    - Viết `docs/spec/KL-xx.md` → người làm ticket duyệt → code.
    - Viết test case vào `docs/test/KL-xx/` → duyệt → viết test.
    - Viết `docs/report/KL-xx.md`.
-4. Commit `KL-xx : <tên>`, push, mở pull request. CI xanh và người còn lại duyệt rồi mới merge.
+4. Commit `KL-xx : <tên>`, push, mở pull request. CI xanh thì merge được, không bắt buộc người còn lại duyệt.
 
 CI ([ci.yml](.github/workflows/ci.yml)) chạy trên mọi PR vào `main`: job `flutter` (analyze, test, build APK debug — tải được ở trang lượt chạy) và job `database` (migrations, test RLS).
 
