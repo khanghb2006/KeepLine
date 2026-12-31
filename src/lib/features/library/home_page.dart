@@ -6,13 +6,26 @@ import 'note_detail_page.dart';
 
 /// Shows the library for a single account.
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.repository});
+  const HomePage({super.key, required this.repository, this.onSignOut});
 
   final NoteRepository repository;
 
+  /// Shows the sign-out button when given.
+  final VoidCallback? onSignOut;
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Sổ Câu Hay')),
+    appBar: AppBar(
+      title: const Text('Sổ Câu Hay'),
+      actions: [
+        if (onSignOut != null)
+          IconButton(
+            tooltip: 'Đăng xuất',
+            icon: const Icon(Icons.logout),
+            onPressed: onSignOut,
+          ),
+      ],
+    ),
     body: SafeArea(
       child: _Library(key: ObjectKey(repository), repository: repository),
     ),
