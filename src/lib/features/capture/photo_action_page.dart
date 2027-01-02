@@ -3,6 +3,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../db/notes_repo.dart';
+import '../editor/edit_content_page.dart';
+import '../editor/join_lines.dart';
+import '../editor/save_target_page.dart';
 import '../ocr/ocr_service.dart';
 import '../select/select_page.dart';
 
@@ -11,10 +15,12 @@ class PhotoActionPage extends StatefulWidget {
   const PhotoActionPage({
     super.key,
     required this.path,
+    required this.repository,
     this.readText = recognize,
   });
 
   final String path;
+  final NoteRepository repository;
   final RecognizeText readText;
 
   @override
@@ -57,8 +63,32 @@ class _PhotoActionPageState extends State<PhotoActionPage> {
       ),
     );
     if (selected == null || !mounted) return;
-    // Temporary; KL-11 opens the editor with these lines instead.
-    _showMessage('Đã chọn ${selected.length} dòng');
+    await _edit(joinLines([for (final line in selected) line.text]));
+  }
+
+  Future<void> _edit(String text) async {
+    final saved = await Navigator.push(
+      context,
+      MaterialPageRoute<bool>(
+        builder: (_) => EditContentPage(
+          initialText: text,
+          imagePath: widget.path,
+          onNext: _saveText,
+        ),
+      ),
+    );
+    if (saved == true && mounted) Navigator.pop(context, true);
+  }
+
+  Future<bool> _saveText(String text) async {
+    final saved = await Navigator.push(
+      context,
+      MaterialPageRoute<bool>(
+        builder: (_) =>
+            SaveTargetPage(repository: widget.repository, text: text),
+      ),
+    );
+    return saved ?? false;
   }
 
   @override

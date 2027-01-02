@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../db/notes_repo.dart';
 import 'photo_action_page.dart';
 
 /// Returns the path of the picked photo, or null when the user cancels.
@@ -19,8 +20,10 @@ Future<String?> pickPhoto(ImageSource source) async {
 }
 
 /// Asks for a source, picks a photo and opens it with the available actions.
-Future<void> startCapture(
+/// Returns true when something was saved.
+Future<bool> startCapture(
   BuildContext context, {
+  required NoteRepository repository,
   PickPhoto pick = pickPhoto,
 }) async {
   final source = await showModalBottomSheet<ImageSource>(
@@ -43,20 +46,27 @@ Future<void> startCapture(
       ),
     ),
   );
-  if (source == null || !context.mounted) return;
+  if (source == null || !context.mounted) return false;
 
   try {
     final path = await pick(source);
-    if (path == null || !context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => PhotoActionPage(path: path)),
+    if (path == null || !context.mounted) return false;
+    final saved = await Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => PhotoActionPage(path: path, repository: repository),
+      ),
     );
+    if (saved != true || !context.mounted) return false;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Đã lưu')));
+    return true;
   } on PlatformException {
-    if (!context.mounted) return;
+    if (!context.mounted) return false;
     final message = source == ImageSource.camera
         ? 'Không mở được camera'
         : 'Không mở được thư viện ảnh';
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
+    return false;
   }
 }
