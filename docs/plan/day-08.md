@@ -1,39 +1,32 @@
-# Ngày 8 — AI và giới hạn lượt
+# Ngày 8 — Thiết kế bài đăng và tìm kiếm
 
-> Cần có API key Gemini trước khi bắt đầu.
+## KL-15 (A) Trình thiết kế bài đăng
 
-## KL-15 (A) Edge Function `ai` gọi Gemini + LlmClient
-
-- **Cần có:** KL-03; API key Gemini từ Google AI Studio.
-- **Tài liệu:** https://ai.google.dev/gemini-api/docs/text-generation · https://ai.google.dev/gemini-api/docs/image-understanding · https://supabase.com/docs/guides/functions
+- **Cần có:** KL-04, KL-12.
+- **Tài liệu:** https://api.flutter.dev/flutter/widgets/RepaintBoundary-class.html · https://api.flutter.dev/flutter/painting/TextPainter-class.html · https://developer.android.com/reference/android/media/MediaCodec
 - **Spec:**
-  - Khoá nằm trong `supabase secrets set GEMINI_API_KEY=…`; app không bao giờ thấy khoá.
-  - Edge Function `ai` nhận `{task: 'transcribe'|'solve'|'chat', image?, noteId?, question?}`. **System prompt nằm ở máy chủ**; app không gửi được prompt tuỳ ý thay system.
-  - Bắt buộc đăng nhập; giới hạn ảnh 2 MB, câu hỏi 2000 ký tự.
-  - Gọi `POST https://generativelanguage.googleapis.com/v1beta/interactions`, header `x-goog-api-key`, `Api-Revision: 2026-05-20`; body `model: "gemini-3.8-flash"`, `system_instruction`, `input: [{type:"text",…}, {type:"image", data, mime_type}]`, `store: false`. Không gửi `temperature`, `top_p`, `top_k`.
-  - Trả lời: ghép text trong `steps[]` loại `model_output`. **Trước khi code**, mở API reference xác nhận cấu trúc `steps`, tên trường đếm token và cách gửi lịch sử chat; ghi vào report.
-  - Tên model đặt trong biến môi trường để đổi không cần sửa code.
-  - Lỗi trả mã rõ ràng: `quota` (KL-16), `busy` (429/503), `blocked`, `failed`. Không log ảnh, nội dung, khoá.
-  - App: `LlmClient` gọi `functions.invoke('ai')`, timeout 120 giây. Trước lần dùng đầu, báo người dùng: ảnh và nội dung được gửi tới Google.
-- **Pipeline:** app → `functions.invoke` → kiểm đăng nhập + quota → Gemini → `{text, remaining}`.
-- **Test:** (Deno test, giả `fetch`) body đúng; chưa đăng nhập → 401; ảnh quá lớn → từ chối, không gọi Gemini; lỗi Gemini ra đúng mã. Thủ công: một lượt thật.
-- **Code tại:** `supabase/functions/ai/`, `src/lib/features/ai/llm_client.dart`.
-- **Branch & PR:** làm trên branch `KL-15` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+  - **Làm đầu tiên (giới hạn 2 giờ):** thử xuất một MP4 ngắn trên máy thật, ghi thư viện, giấy phép, dung lượng APK, thời gian vào report. Không được thì báo để cắt KL-25/27.
+  - Nút **Tạo bài đăng** ở màn chi tiết; chỉ với câu được phép xuất.
+  - Model `QuoteDesign`: chữ, nguồn, tỉ lệ (1:1, 4:5, 9:16), font, cỡ, căn lề, nền, mẫu.
+  - 3 mẫu: **Trang sách**, **Tối giản**, **Ảnh dọc**. Nền: màu, chuyển màu, ảnh mẫu, ảnh cá nhân (có lớp tối).
+  - Đo chữ, tự giảm cỡ tới ngưỡng đọc được; còn tràn thì báo, không cắt.
+  - Chỉnh thiết kế không ghi đè câu trong thư viện. Font và ảnh đóng gói phải có quyền dùng.
+- **Pipeline:** câu → `QuoteDesign` → widget xem trước.
+- **Test:** unit: chọn cỡ chữ theo khung, câu quá dài trả trạng thái tràn. Widget: đổi tỉ lệ / mẫu cập nhật xem trước; tiếng Việt đủ dấu. Thủ công trên máy thật.
+- **Code tại:** `src/lib/features/studio/`, `tests/studio/`.
+- **Branch & PR:** làm trên branch `KL-15` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-15.md`
 
-## KL-16 (B) Giới hạn lượt AI mỗi ngày
+## KL-16 (B) Tìm và lọc
 
-- **Cần có:** KL-02. Ghép vào function của KL-15 cuối ngày.
-- **Tài liệu:** https://supabase.com/docs/guides/database/functions
+- **Cần có:** KL-08, KL-10, KL-14.
+- **Tài liệu:** https://api.flutter.dev/flutter/material/ChoiceChip-class.html
 - **Spec:**
-  - Bảng `ai_usage(user_id, day, used)`; người dùng chỉ đọc dòng của mình.
-  - Hàm SQL `consume_ai(uid)`: trong **một câu lệnh** kiểm giới hạn theo gói và cộng 1 (bấm liên tiếp không vượt được); hết lượt trả lỗi. `refund_ai(uid)` khi Gemini lỗi. Chỉ `service_role` gọi được.
-  - Ngày tính theo giờ Việt Nam (`Asia/Ho_Chi_Minh`), reset lúc 0 giờ.
-  - `pro` đã quá `plan_expires_at` → tính như `free`.
-  - Một "lượt" = một lần gọi AI (đọc công thức, giải đề, hoặc một câu chat). OCR trên máy không tính.
-  - App hiện "Còn n/5 lượt hôm nay"; hết lượt → hộp thoại mời nâng cấp (màn nâng cấp làm ở KL-28).
-- **Pipeline:** `ai` function → `consume_ai` → Gemini → (lỗi thì `refund_ai`).
-- **Test:** (pgTAP) free được 5, lần 6 bị chặn; pro được 10; hết hạn pro về 5; qua ngày mới reset; người dùng thường không gọi được `consume_ai`/`refund_ai` và không sửa được `ai_usage`.
-- **Code tại:** `supabase/migrations/`, `supabase/tests/quota_test.sql`, `supabase/functions/ai/`, `src/lib/features/ai/quota_badge.dart`.
-- **Branch & PR:** làm trên branch `KL-16` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+  - Hai phạm vi tìm: **Đã lưu** và **Kho chung**; bỏ dấu, từ khoá trống trở về danh sách.
+  - Lọc thư viện: nhiều tag (AND), sách, tác giả, yêu thích. Lọc kho: chủ đề, ngôn ngữ, tác giả, tác phẩm.
+  - Nút bật/tắt yêu thích ở chi tiết.
+- **Pipeline:** filter state → `searchNotes(q, filters)` / `searchQuotes(q, filters)` → `rpc`.
+- **Test:** pgTAP: từng bộ lọc, lọc + từ khoá, không có kết quả, câu chưa phát hành không ra.
+- **Code tại:** `src/lib/features/search/`, `supabase/migrations/`, `supabase/tests/filter_test.sql`.
+- **Branch & PR:** làm trên branch `KL-16` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-16.md`

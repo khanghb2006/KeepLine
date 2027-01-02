@@ -1,6 +1,6 @@
 # Ngày 2 — Đăng nhập và dữ liệu
 
-## KL-03 (A) Đăng nhập Google
+## KL-03 (A) Đăng nhập Google — ✅ XONG
 
 - **Cần có:** KL-02; một project Google Cloud (OAuth client).
 - **Tài liệu:** https://supabase.com/docs/guides/auth/social-login/auth-google · https://pub.dev/packages/supabase_flutter · https://pub.dev/packages/google_sign_in
@@ -15,7 +15,7 @@
 - **Branch & PR:** làm trên branch `KL-03` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-03.md`
 
-## KL-04 (B) Danh sách và chi tiết
+## KL-04 (B) Danh sách và chi tiết — ✅ XONG
 
 - **Cần có:** KL-02. (Chưa có đăng nhập thì dùng user thử trên Supabase local.)
 - **Tài liệu:** https://supabase.com/docs/reference/dart/select · https://supabase.com/docs/reference/dart/stream
