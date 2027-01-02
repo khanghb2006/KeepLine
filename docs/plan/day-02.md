@@ -22,11 +22,11 @@
 - **Spec:**
   - `NoteRepository` gói mọi lệnh Supabase: `watchNotes`, `getNote`, `addNote`, `updateNote`, `deleteNote`, `addTag`, `setNoteTags`, `upsertBook`. Widget test dùng bản giả `implements NoteRepository`.
   - Home: icon theo `type`, `title` hoặc `content` (tối đa 3 dòng), sách/tác giả. Trống → "Chưa có gì. Bấm + để chụp".
-  - Chi tiết: nội dung, đáp án (nếu `problem`), nguồn, trang, ngày lưu.
+  - Chi tiết: tiêu đề nếu có, nội dung, sách/tác giả, trang và ngày lưu. Ghi chú cũ vẫn đọc được. App đã bỏ phần đáp án.
   - Tải 30 ghi chú một lần, cuộn tới cuối tải thêm.
   - Mất mạng → thông báo + nút Thử lại.
 - **Pipeline:** `NoteRepository` → `StreamBuilder` → `ListView.builder` → `NoteDetailPage(noteId)`.
-- **Test:** widget: rỗng; 1 ghi chú; chạm thấy chi tiết; `problem` hiện đáp án; lỗi mạng hiện Thử lại.
+- **Test:** widget: rỗng; tiêu đề trống dùng nội dung; icon câu hay/ghi chú; chạm đúng ID thấy chi tiết và nguồn; lỗi mạng hiện Thử lại.
 - **Code tại:** `src/lib/db/notes_repo.dart`, `src/lib/features/library/`, `tests/library/`.
 - **Branch & PR:** làm trên branch `KL-04` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-04.md`
