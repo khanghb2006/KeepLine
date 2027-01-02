@@ -16,7 +16,7 @@
 - **Branch & PR:** làm trên branch `KL-07` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-07.md`
 
-## KL-08 (B) Màn tìm kiếm
+## KL-08 (B) Màn tìm kiếm — ✅ ĐÃ MERGE
 
 - **Cần có:** KL-06, KL-04.
 - **Tài liệu:** https://api.flutter.dev/flutter/material/SearchBar-class.html
@@ -31,4 +31,4 @@
 
 ---
 
-**Cập nhật 02/01/2027:** KL-07 đã xong (còn nợ chạy integration test trên máy thật). KL-08 chờ merge.
+**PR #13 đã ghép KL-08 vào main.** Thử bàn phím tiếng Việt trên máy thật còn mở. KL-16 bổ sung hai phạm vi tìm và các bộ lọc.

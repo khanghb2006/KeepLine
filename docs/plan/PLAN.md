@@ -6,7 +6,7 @@ Nhóm: 2 người — **A = Khang** (ticket đầu mỗi ngày, số lẻ: chụ
 
 Yêu cầu gốc: [../spec/draft.md](../spec/draft.md).
 
-Trạng thái (02/01/2027): KL-01 đến KL-05 và KL-07 đã vào `main` ([report](../report/)). KL-06 và KL-08 đã làm xong trên branch nhưng **chưa merge**.
+**Đã vào `main`: KL-01 đến KL-09 và KL-11.** PR #13 ghép tìm kiếm, PR #15 ghép chọn dòng và PR #16 ghép màn sửa nội dung. Xem [báo cáo](../report/) để biết phần còn chờ nghiệm thu trên thiết bị và Supabase local.
 
 Mốc: **hết ngày 7** lưu được câu (tự nhập hoặc từ kho); **hết ngày 11** demo được (đoán câu → song ngữ → xuất ảnh); ngày 12–14 đóng góp, video và tài khoản; ngày 15–16 thử thật và phát hành.
 
@@ -137,10 +137,10 @@ AGENTS.md       quy tắc chung cho agent
 |---|---|---|
 | [1](day-01.md) | KL-01 Khởi tạo project ✅ | KL-02 Bảng và phân quyền ✅ |
 | [2](day-02.md) | KL-03 Đăng nhập Google ✅ | KL-04 Danh sách và chi tiết ✅ |
-| [3](day-03.md) | KL-05 Chụp / chọn ảnh ✅ | KL-06 Tìm không dấu (chờ merge) |
-| [4](day-04.md) | KL-07 OCR ra dòng + bbox ✅ | KL-08 Màn tìm kiếm (chờ merge) |
-| [5](day-05.md) | KL-09 Chọn dòng trên ảnh | KL-10 Tag |
-| [6](day-06.md) | KL-11 Sửa nội dung | KL-12 Kho câu chung, lưu theo ID |
+| [3](day-03.md) | KL-05 Chụp / chọn ảnh ✅ | KL-06 Tìm không dấu ✅ |
+| [4](day-04.md) | KL-07 OCR ra dòng + bbox ✅ | KL-08 Màn tìm kiếm ✅ |
+| [5](day-05.md) | KL-09 Chọn dòng trên ảnh ✅ | KL-10 Tag |
+| [6](day-06.md) | KL-11 Sửa nội dung ✅ | KL-12 Kho câu chung, lưu theo ID |
 | [7](day-07.md) | KL-13 Nhập / dán, nguồn, lưu trọn luồng | KL-14 Nhập kho mẫu + Khám phá |
 | [8](day-08.md) | KL-15 Trình thiết kế bài đăng | KL-16 Tìm và lọc |
 | [9](day-09.md) | KL-17 Xuất PNG/JPG, chia sẻ | KL-18 Thử thách mỗi ngày (máy chủ) |
@@ -153,7 +153,7 @@ AGENTS.md       quy tắc chung cho agent
 | [16](day-16.md) | KL-31 Sửa lỗi sau thử, icon app | KL-32 Build release, README, quyền riêng tư |
 
 ## Phụ thuộc chính
-- KL-06, KL-08 merge trước KL-10 và KL-12.
+- KL-02, KL-04, KL-06 và KL-08 đã vào `main`. KL-10 và KL-12 đã đủ phụ thuộc.
 - KL-09 → 11 → 13. KL-12 → 13, 14, 16, 18, 20, 22.
 - KL-15 → 17 → 21, 25 → 27. KL-18 → 19. KL-20 → 21. KL-22 → 23.
 
