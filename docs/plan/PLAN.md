@@ -4,7 +4,7 @@
 
 Nhóm: 2 người — **A = Khang** (ticket đầu mỗi ngày, số lẻ: chụp/OCR, giao diện, dựng ảnh và video), **B = Cương** (ticket thứ hai, số chẵn: kho dữ liệu, phân quyền, máy chủ, dịch). 16 ngày × 2 ticket = **32 ticket**.
 
-Yêu cầu gốc: [../spec/draft.md](../spec/draft.md). File đó còn mô tả hướng cũ; **chỗ nào khác nhau thì theo PLAN này**.
+Yêu cầu gốc: [../spec/draft.md](../spec/draft.md).
 
 Trạng thái (02/01/2027): KL-01 đến KL-05 và KL-07 đã vào `main` ([report](../report/)). KL-06 và KL-08 đã làm xong trên branch nhưng **chưa merge**.
 
@@ -150,7 +150,7 @@ AGENTS.md       quy tắc chung cho agent
 | [13](day-13.md) | KL-25 Xuất MP4 | KL-26 Giới hạn dung lượng |
 | [14](day-14.md) | KL-27 Xuất GIF | KL-28 Màn tài khoản, xoá tài khoản |
 | [15](day-15.md) | KL-29 Thử thật, đo chất lượng | KL-30 Sở thích, câu đã ẩn, nhắc hằng ngày |
-| [16](day-16.md) | KL-31 Sửa lỗi sau thử, đổi tên app | KL-32 Build release, README, quyền riêng tư |
+| [16](day-16.md) | KL-31 Sửa lỗi sau thử, icon app | KL-32 Build release, README, quyền riêng tư |
 
 ## Phụ thuộc chính
 - KL-06, KL-08 merge trước KL-10 và KL-12.

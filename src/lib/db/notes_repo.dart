@@ -27,7 +27,6 @@ class SupabaseNoteRepository implements NoteRepository {
     'type',
     'title',
     'content',
-    'answer',
     'book_id',
     'page',
     'image_path',

@@ -50,7 +50,7 @@ class MyApp extends StatelessWidget {
 
   Widget _app(NoteRepository? repo, {Key? key}) => MaterialApp(
     key: key,
-    title: 'Sổ Câu Hay',
+    title: 'KeepLine',
     theme: ThemeData(colorSchemeSeed: Colors.indigo),
     home: repo == null
         ? LoginPage(auth: auth)

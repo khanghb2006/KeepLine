@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Quoteshelf</string>
+	<string>KeepLine</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -67,7 +67,7 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Cần camera để chụp trang sách, bảng hoặc đề bài.</string>
+	<string>Cần camera để chụp trang sách.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Cần thư viện ảnh để chọn ảnh có sẵn.</string>
 </dict>
