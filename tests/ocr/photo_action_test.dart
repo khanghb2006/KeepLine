@@ -3,9 +3,19 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quoteshelf/db/note.dart';
 import 'package:quoteshelf/features/capture/photo_action_page.dart';
+import 'package:quoteshelf/features/editor/edit_content_page.dart';
+import 'package:quoteshelf/features/library/home_page.dart';
 import 'package:quoteshelf/features/ocr/ocr_service.dart';
 import 'package:quoteshelf/features/select/select_page.dart';
+
+import '../library/fake_notes.dart';
+
+class _SavingNotes extends FakeNotes {
+  @override
+  Future<Note> addNote(Map<String, dynamic> fields) async => sample(1);
+}
 
 void main() {
   const lines = [
@@ -16,7 +26,11 @@ void main() {
   Future<void> open(WidgetTester tester, RecognizeText readText) =>
       tester.pumpWidget(
         MaterialApp(
-          home: PhotoActionPage(path: 'photo.jpg', readText: readText),
+          home: PhotoActionPage(
+            path: 'photo.jpg',
+            repository: FakeNotes(),
+            readText: readText,
+          ),
         ),
       );
 
@@ -104,13 +118,14 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
-  testWidgets('6 tells how many lines were picked', (tester) async {
+  testWidgets('6 opens the editor with the joined text', (tester) async {
     await open(tester, (_) async => lines);
     await tapRead(tester);
-    await leaveSelection(tester, [lines.first]);
+    await leaveSelection(tester, lines);
 
-    expect(find.byType(SelectPage), findsNothing);
-    expect(find.text('Đã chọn 1 dòng'), findsOneWidget);
+    final editor = tester.widget<EditContentPage>(find.byType(EditContentPage));
+    expect(editor.initialText, 'Dòng một\nDòng hai');
+    expect(editor.imagePath, 'photo.jpg');
   });
 
   testWidgets('7 says nothing when selection is cancelled', (tester) async {
@@ -120,5 +135,70 @@ void main() {
 
     expect(find.byType(SelectPage), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('8 saves a photo and returns to the library', (tester) async {
+    // The app builds the photo screen itself here, so ML Kit is faked at its
+    // platform channel.
+    const channel = MethodChannel('google_mlkit_text_recognizer');
+    const rect = {'left': 0, 'top': 0, 'right': 100, 'bottom': 20};
+    const line = {
+      'text': 'Câu trong ảnh',
+      'rect': rect,
+      'recognizedLanguages': <String>[],
+      'points': <Object>[],
+      'elements': <Object>[],
+    };
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async => call.method == 'vision#startTextRecognizer'
+          ? {
+              'text': 'Câu trong ảnh',
+              'blocks': [
+                {
+                  ...line,
+                  'lines': [line],
+                },
+              ],
+            }
+          : null,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+
+    final repo = _SavingNotes();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomePage(repository: repo, pick: (_) async => 'photo.jpg'),
+      ),
+    );
+    repo.pages.last.complete([]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chọn từ thư viện'));
+    await tester.pumpAndSettle();
+    await tapRead(tester);
+    final select = tester.widget<SelectPage>(find.byType(SelectPage));
+    await leaveSelection(tester, select.lines);
+    await tester.enterText(find.byType(TextField), 'Câu đã sửa');
+    await tester.pump();
+    await tester.tap(find.text('Tiếp'));
+    await tester.pump();
+    repo.pages.last.complete([]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tạo mới'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    repo.pages.last.complete([sample(1)]);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PhotoActionPage), findsNothing);
+    expect(find.text('Đã lưu'), findsOneWidget);
+    expect(find.text('Nội dung 1'), findsOneWidget);
   });
 }

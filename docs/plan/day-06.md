@@ -1,18 +1,18 @@
 # Ngày 6 — Sửa nội dung và kho câu chung
 
-## KL-11 (A) Màn sửa nội dung
+## KL-11 (A) Sửa nội dung và lưu
 
 - **Cần có:** KL-09.
 - **Tài liệu:** https://api.flutter.dev/flutter/material/TextField-class.html
-- **Spec:**
-  - `joinLines(List<String>)`: nối bằng khoảng trắng; dòng kết thúc `-` thì bỏ `-` và nối liền; kết thúc `.!?:` thì xuống dòng.
-  - `TextField` nhiều dòng, sửa tự do; nút "Gộp đoạn / Giữ ngắt dòng" (mặc định gộp).
+- **Spec:** chi tiết ở [../spec/KL-11.md](../spec/KL-11.md).
+  - `joinLines`: dòng cuối `-` thì nối liền; `,` `;` thì gộp; `.!?:` thì xuống dòng; không có dấu thì gộp khi dòng sau bắt đầu bằng chữ thường.
+  - `TextField` nhiều dòng, sửa tự do; hashtag gõ thẳng trong chữ, không bắt buộc.
   - Ảnh vừa chụp/chọn (file tạm, không lưu) thu nhỏ phía trên, chạm để xem lớn.
-  - Chọn loại lưu: **Câu hay** (mặc định) hoặc **Ghi chú**. "Tiếp" tắt khi text rỗng.
-  - Màn này nhận `String` ban đầu (không phụ thuộc OCR) để KL-13, KL-24 dùng lại.
-- **Pipeline:** `OcrLine[]` → `joinLines` → `EditContentPage(initialText)` → text cuối.
-- **Test:** `tests/editor/join_lines_test.dart`: `["Học", "tập suốt đời"]` → một dòng; `["bất-", "tận"]` → `"bấttận"`; `["Xong rồi.", "Câu mới"]` → xuống dòng; rỗng → `""`.
-- **Code tại:** `src/lib/features/editor/edit_content_page.dart`, `join_lines.dart`.
+  - **Tiếp** mở màn **Lưu vào đâu**: **Tạo mới**, hoặc thêm vào cuối một mục đã lưu (ngăn bằng đường kẻ).
+  - Màn sửa nhận `String` ban đầu (không phụ thuộc OCR) để KL-13, KL-24 dùng lại.
+- **Pipeline:** `OcrLine[]` → `joinLines` → `EditContentPage` → `SaveTargetPage` → `addNote` / `updateNote`.
+- **Test:** unit `joinLines` theo từng dòng của bảng luật; widget: tạo mới, thêm vào mục cũ giữ nội dung cũ, lưu lỗi thì còn nguyên chữ.
+- **Code tại:** `src/lib/features/editor/`, `src/lib/features/library/note_list.dart`.
 - **Branch & PR:** làm trên branch `KL-11` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-11.md`
 
