@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quoteshelf/features/capture/photo_action_page.dart';
 import 'package:quoteshelf/features/ocr/ocr_service.dart';
+import 'package:quoteshelf/features/select/select_page.dart';
 
 void main() {
   const lines = [
@@ -21,10 +22,24 @@ void main() {
 
   Future<void> tapRead(WidgetTester tester) async {
     await tester.tap(find.widgetWithText(FilledButton, 'Lấy chữ'));
-    await tester.pumpAndSettle();
+    // The selection screen spins until it knows the photo size, so the app
+    // never settles there; pump the route transition by time instead.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
-  testWidgets('1 lists the lines of the photo', (tester) async {
+  Future<void> leaveSelection(
+    WidgetTester tester, [
+    List<OcrLine>? picked,
+  ]) async {
+    Navigator.pop(tester.element(find.byType(SelectPage)), picked);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('1 opens line selection with the lines of the photo', (
+    tester,
+  ) async {
     final paths = <String>[];
     await open(tester, (path) async {
       paths.add(path);
@@ -33,11 +48,9 @@ void main() {
     await tapRead(tester);
 
     expect(paths, ['photo.jpg']);
-    expect(find.byType(BottomSheet), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('Dòng một')).dy,
-      lessThan(tester.getTopLeft(find.text('Dòng hai')).dy),
-    );
+    final page = tester.widget<SelectPage>(find.byType(SelectPage));
+    expect(page.path, 'photo.jpg');
+    expect(page.lines, lines);
   });
 
   testWidgets('2 locks the button while reading', (tester) async {
@@ -58,7 +71,7 @@ void main() {
     await tapRead(tester);
 
     expect(find.text('Không thấy chữ trong ảnh'), findsOneWidget);
-    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.byType(SelectPage), findsNothing);
   });
 
   testWidgets('4 reports a failure and allows a retry', (tester) async {
@@ -87,7 +100,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.byType(SelectPage), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('6 tells how many lines were picked', (tester) async {
+    await open(tester, (_) async => lines);
+    await tapRead(tester);
+    await leaveSelection(tester, [lines.first]);
+
+    expect(find.byType(SelectPage), findsNothing);
+    expect(find.text('Đã chọn 1 dòng'), findsOneWidget);
+  });
+
+  testWidgets('7 says nothing when selection is cancelled', (tester) async {
+    await open(tester, (_) async => lines);
+    await tapRead(tester);
+    await leaveSelection(tester);
+
+    expect(find.byType(SelectPage), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
   });
 }
