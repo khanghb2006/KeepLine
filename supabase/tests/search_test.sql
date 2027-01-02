@@ -43,7 +43,16 @@ from (values ('nghi luan'),('nghị'),('NGHỊ LUẬN'),('nghi hoai'),
              (E'  luan\tnghi\nnghi '),('100%'),('a_b')) terms(q);
 select is((select count(*) from search_notes(q)),2::bigint,'02 '||q)
 from (values ('duong di'),('ĐƯỜNG ĐI')) terms(q);
-select is((select answer from search_notes('biet thuc')), 'biệt thức','03 answer');
+-- The answer remains in the owner's row but is absent from both matching and output.
+select is_empty($$select * from search_notes('biet thuc')$$, '03a hidden answer only');
+select is_empty($$select * from search_notes('nghị biệt')$$, '03a one hidden term');
+select is((select id from search_notes('nghi luan')),
+          (select id from notes where title='Nghị luận xã hội'), '03b original ID');
+select is((select content from search_notes('nghi luan')),
+          'Chung 100% a_b', '03b visible content');
+select is((select answer from search_notes('nghi luan')), null::text, '03b legacy column masked');
+select is((select answer from notes where title='Nghị luận xã hội'),
+          'biệt thức', '03b original answer preserved');
 select is((select books->>'title' from search_notes(q)), 'Dế Mèn','04 title '||q)
 from (values ('de men'),('to hoai')) terms(q);
 select is((select books->>'author' from search_notes('to hoai')), 'Tô Hoài','04 author');

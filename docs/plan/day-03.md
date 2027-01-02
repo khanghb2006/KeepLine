@@ -16,21 +16,21 @@
 - **Branch & PR:** làm trên branch `KL-05` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-05.md`
 
-## KL-06 (B) Tìm kiếm không dấu trên Postgres
+## KL-06 (B) Tìm kiếm không dấu trên Postgres — ✅ ĐÃ MERGE
 
 - **Cần có:** KL-02.
 - **Tài liệu:** https://www.postgresql.org/docs/current/unaccent.html · https://supabase.com/docs/guides/database/functions
 - **Spec:**
-  - Bật extension `unaccent`. Hàm SQL `search_notes(q)` trả về ghi chú khớp `title`, `content`, `answer`, tên sách, tác giả; bỏ dấu và không phân biệt hoa/thường ở cả hai phía; mỗi từ trong `q` đều phải khớp.
+  - Dùng `unaccent` trong `search_notes(q)`. Tìm theo tiêu đề, nội dung, tên sách và tác giả. Mỗi từ phải khớp ít nhất một trường, bỏ dấu và không phân biệt hoa/thường.
   - Hàm chạy theo quyền người gọi (`security invoker`) để RLS vẫn áp dụng.
-  - Escape `%`, `_`. Thêm `searchNotes(q)` vào `NoteRepository`.
+  - So khớp chuỗi con bằng `strpos` để `%` và `_` là ký tự thường. Gọi qua `NoteRepository.searchNotes(q)`.
   - `-- ponytail: quét toàn bộ ghi chú của một người; thêm cột đã bỏ dấu + index pg_trgm khi chậm`.
 - **Pipeline:** query → `rpc('search_notes')` → danh sách.
-- **Test:** (pgTAP) "nghi luan" và "nghị" ra "Nghị luận xã hội"; "duong di" ra "Đường đi"; chữ chỉ có trong `answer` vẫn ra; "100%" không lỗi; không thấy ghi chú của người khác.
+- **Test:** pgTAP: tìm không dấu, ký tự đặc biệt, không thấy dữ liệu người khác. Từ chỉ có trong đáp án cũ không tạo kết quả. Xem [case 3a và 3b](../test/KL-06/search_test.md).
 - **Code tại:** `supabase/migrations/`, `supabase/tests/search_test.sql`, `src/lib/db/notes_repo.dart`.
 - **Branch & PR:** làm trên branch `KL-06` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-06.md`
 
 ---
 
-**Cập nhật 02/01/2027:** KL-05 đã xong. KL-06 chờ merge; KL-12 sẽ mở rộng `search_notes` để tìm cả câu chung.
+**PR #13 đã ghép KL-06 vào main.** [Hiệu chỉnh KL-06](../spec/KL-06.md) loại trường đáp án cũ bằng migration bổ sung. KL-12 mở rộng tìm chữ và tác giả của câu chung đã lưu. KL-16 bổ sung phạm vi và bộ lọc.

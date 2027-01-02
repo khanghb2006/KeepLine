@@ -22,7 +22,8 @@ class SupabaseNoteRepository implements NoteRepository {
   SupabaseNoteRepository(this._client);
 
   final SupabaseClient _client;
-  static const _columns = '*,books(id,title,author)';
+  static const _columns =
+      'id,type,title,content,page,image_path,created_at,books(id,title,author)';
   static const _writable = {
     'type',
     'title',
