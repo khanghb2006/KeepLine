@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../db/note.dart';
 import '../../db/notes_repo.dart';
 import '../capture/capture_sheet.dart';
+import '../search/search_bar.dart';
 import 'note_detail_page.dart';
 
 /// Shows the library for a single account.
@@ -56,6 +57,7 @@ class _Library extends StatefulWidget {
 }
 
 class _LibraryState extends State<_Library> {
+  String _query = '';
   int _generation = 0;
   final _scroll = ScrollController();
   final _notes = <String, Note>{};
@@ -84,7 +86,9 @@ class _LibraryState extends State<_Library> {
   Future<void> _fetch(int generation) async {
     try {
       final repo = widget.repository;
-      final source = repo.watchNotes(offset: _offset);
+      final source = _query.isEmpty
+          ? repo.watchNotes(offset: _offset)
+          : repo.searchNotes(_query, offset: _offset);
       final page = await source.first;
       if (!mounted || generation != _generation) return;
       for (final note in page) {
@@ -110,9 +114,10 @@ class _LibraryState extends State<_Library> {
     setState(_startPage);
   }
 
-  void _reset() {
+  void _reset(String query) {
     if (_scroll.hasClients) _scroll.jumpTo(0);
     setState(() {
+      _query = query;
       _offset = 0;
       _notes.clear();
       _hasMore = true;
@@ -129,6 +134,7 @@ class _LibraryState extends State<_Library> {
   @override
   Widget build(BuildContext context) => Column(
     children: [
+      NoteSearchBar(onQueryChanged: _reset),
       Expanded(
         child: StreamBuilder<List<Note>>(
           stream: _stream,
@@ -139,7 +145,7 @@ class _LibraryState extends State<_Library> {
             if (rows.isEmpty) return Center(child: _status());
             return RefreshIndicator(
               onRefresh: () {
-                _reset();
+                _reset(_query);
                 return _pending;
               },
               child: ListView.builder(
@@ -194,6 +200,8 @@ class _LibraryState extends State<_Library> {
         child: const Text('Tải thêm'),
       );
     }
-    return const Text('Chưa có gì. Bấm + để chụp');
+    return Text(
+      _query.isEmpty ? 'Chưa có gì. Bấm + để chụp' : 'Không tìm thấy',
+    );
   }
 }

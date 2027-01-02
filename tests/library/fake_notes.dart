@@ -34,6 +34,10 @@ class FakeNotes implements NoteRepository {
   Stream<List<Note>> watchNotes({int offset = 0}) => _request('', offset);
 
   @override
+  Stream<List<Note>> searchNotes(String q, {int offset = 0}) =>
+      _request(q, offset);
+
+  @override
   Future<Note?> getNote(String id) async {
     details.add(id);
     return detail?.call(id);
