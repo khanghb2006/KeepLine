@@ -8,7 +8,6 @@ import 'package:quoteshelf/features/library/home_page.dart';
 import '../library/fake_notes.dart';
 
 void main() {
-  const actions = ['Lấy chữ', 'Đọc công thức', 'Giải đề'];
   late List<ImageSource> picked;
   String? path;
   Object? error;
@@ -61,14 +60,12 @@ void main() {
     ('2 camera', 'Chụp ảnh', ImageSource.camera),
     ('3 gallery', 'Chọn từ thư viện', ImageSource.gallery),
   ]) {
-    testWidgets('$name opens the photo with its actions', (tester) async {
+    testWidgets('$name opens the photo', (tester) async {
       await choose(tester, option);
       expect(picked, [source]);
       final page = tester.widget<PhotoActionPage>(find.byType(PhotoActionPage));
       expect(page.path, path);
-      for (final label in actions) {
-        expect(find.text(label), findsOneWidget);
-      }
+      expect(find.text('Lấy chữ'), findsOneWidget);
     });
   }
 
@@ -101,11 +98,4 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
-
-  testWidgets('8 an unwired action says it is not ready', (tester) async {
-    await choose(tester, 'Chụp ảnh');
-    await tester.tap(find.text('Đọc công thức'));
-    await tester.pump();
-    expect(find.text('Chức năng đang làm'), findsOneWidget);
-  });
 }

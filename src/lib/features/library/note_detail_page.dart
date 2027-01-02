@@ -53,12 +53,6 @@ class _NoteDetailPageState extends State<NoteDetailPage> {
                 Text(note.title!, style: theme.headlineSmall),
               const SizedBox(height: 12),
               SelectableText(note.content, style: theme.bodyLarge),
-              if (note.type == 'problem' &&
-                  note.answer?.trim().isNotEmpty == true) ...[
-                const SizedBox(height: 24),
-                Text('Đáp án', style: theme.titleMedium),
-                SelectableText(note.answer!),
-              ],
               const Divider(height: 36),
               if (note.source.isNotEmpty) Text(note.source),
               if (note.page?.trim().isNotEmpty == true)

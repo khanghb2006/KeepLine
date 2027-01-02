@@ -159,7 +159,7 @@ select lives_ok('insert into auth.users(id) values(pg_temp.k(3))','T04 signup C'
 select is((select count(*) from profiles where id=pg_temp.k(i) and plan='free'
           and plan_expires_at is null),1::bigint,'T02/T04 profile '||i) from generate_series(1,3) i;
 select is((select array_agg(name order by name) from tags where user_id=pg_temp.k(i)),
-          array(select x from unnest(array['động lực','tình yêu','nghị luận','toán','hoá']) x order by x),
+          array(select x from unnest(array['động lực','tình yêu','nghị luận']) x order by x),
           'T03/T04 tags '||i) from generate_series(1,3) i;
 alter table tags add constraint qs_reject_d check (user_id <> pg_temp.k(4));
 select throws_ok('insert into auth.users(id) values(pg_temp.k(4))','23514',null,'T05 reject tags');
@@ -168,7 +168,7 @@ select is_empty('select id from auth.users where id=pg_temp.k(4)','T05 users rol
 select is_empty('select id from profiles where id=pg_temp.k(4)','T05 profile rollback');
 select is_empty('select id from tags where user_id=pg_temp.k(4)','T05 tags rollback');
 select is((select count(*) from tags where user_id in (pg_temp.k(1),pg_temp.k(2),pg_temp.k(3))),
-          15::bigint,'T05 other tags intact');
+          9::bigint,'T05 other tags intact');
 
 -- Each owner has two independent rows for the ownership and FK checks.
 insert into books(id,user_id,title)

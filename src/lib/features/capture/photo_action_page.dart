@@ -44,8 +44,9 @@ class _PhotoActionPageState extends State<PhotoActionPage> {
     }
   }
 
-  void _showMessage(String message) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(message)));
+  void _showMessage(String message) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
 
   // Temporary view of the result; KL-09 replaces it with line selection.
   void _showLines(List<OcrLine> lines) => showModalBottomSheet<void>(
@@ -60,9 +61,6 @@ class _PhotoActionPageState extends State<PhotoActionPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Placeholder until KL-17 and KL-19 wire up the other actions.
-    void notReady() => _showMessage('Chức năng đang làm');
-
     return Scaffold(
       appBar: AppBar(title: const Text('Ảnh đã chọn')),
       body: SafeArea(
@@ -79,23 +77,14 @@ class _PhotoActionPageState extends State<PhotoActionPage> {
             ),
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.center,
-                children: [
-                  FilledButton(
-                    onPressed: _reading ? null : _readText,
-                    child: _reading
-                        ? const SizedBox.square(
-                            dimension: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Text('Lấy chữ'),
-                  ),
-                  for (final label in ['Đọc công thức', 'Giải đề'])
-                    FilledButton(onPressed: notReady, child: Text(label)),
-                ],
+              child: FilledButton(
+                onPressed: _reading ? null : _readText,
+                child: _reading
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Lấy chữ'),
               ),
             ),
           ],

@@ -46,7 +46,6 @@ class Note {
     required this.content,
     required this.createdAt,
     this.title,
-    this.answer,
     this.book,
     this.page,
     this.imagePath,
@@ -57,7 +56,6 @@ class Note {
   final String content;
   final DateTime createdAt;
   final String? title;
-  final String? answer;
   final Book? book;
   final String? page;
   final String? imagePath;
@@ -76,7 +74,6 @@ class Note {
       type: row['type'] as String,
       title: row['title'] as String?,
       content: row['content'] as String,
-      answer: row['answer'] as String?,
       book: book == null ? null : Book.fromJson(book),
       page: row['page'] as String?,
       imagePath: row['image_path'] as String?,

@@ -1,6 +1,6 @@
 # KeepLine
 
-App Android: chụp ảnh → lấy chữ, đọc công thức hoặc giải đề bằng AI → lưu, tìm và dùng lại.
+App Android: đoán câu mỗi ngày, lưu câu hay kèm nguồn, dịch Việt ↔ Anh và tạo bài đăng.
 Flutter + Supabase + Gemini. **Người mới (hoặc agent) đọc file này trước.**
 
 ## 1. Đọc theo thứ tự
@@ -32,7 +32,7 @@ flutter pub get
 flutter run --dart-define-from-file=../.env
 ```
 
-Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env` (từ KL-15).
+Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env` (từ KL-20).
 
 ## 4. Làm một ticket
 1. `git switch main; git pull`, rồi `git switch -c KL-xx`.

@@ -82,8 +82,8 @@ Chuyển role bằng cơ chế role/session local; không chỉ thay JWT sub tro
 |---|---|---|
 | T01 | Admin SELECT tất cả plan_limits. | Đúng hai hàng: free = (5, 500000000 byte), pro = (10, 5000000000 byte), không hàng thứ ba. |
 | T02 | Admin kiểm tra profile A và B sau khi fixture thêm auth.users. | Mỗi user đúng một profile, id = auth.users.id, plan free và plan_expires_at NULL. |
-| T03 | Admin kiểm tra tag mặc định A và B (trước các tag custom hoặc chỉ lọc tag mặc định). | Mỗi user đúng tập năm tên: động lực, tình yêu, nghị luận, toán, hoá; mỗi tên một lần; owner đúng, không trộn A/B. |
-| T04 | Admin thêm auth.users C; kiểm tra cùng transaction và hậu điều kiện. | Tạo C thành công, C có đúng một profile Free và 5 tag mặc định. A/B không đổi. Không tự chèn profile/tag thay trigger. |
+| T03 | Admin kiểm tra tag mặc định A và B (trước các tag custom hoặc chỉ lọc tag mặc định). | Mỗi user đúng tập ba tên: động lực, tình yêu, nghị luận; mỗi tên một lần; owner đúng, không trộn A/B. |
+| T04 | Admin thêm auth.users C; kiểm tra cùng transaction và hậu điều kiện. | Tạo C thành công, C có đúng một profile Free và 3 tag mặc định. A/B không đổi. Không tự chèn profile/tag thay trigger. |
 | T05 | Trên local, trong transaction rollback, admin chuẩn bị một CHECK constraint chỉ dành cho fixture, chặn tags có owner D. Thử tạo auth.users D bằng trigger thật; bỏ constraint fixture sau case. Không sửa trigger hoặc migration. | 23514 khi trigger tạo tag đầu tiên; toàn bộ INSERT auth.users D thất bại, profile D cũng phải rollback (dù trigger đã chèn profile trước khi lỗi), 0 tag của D; A/B/C giữ nguyên. Chỉ test trên local, không chạy DDL fixture trong cloud. |
 | T06 | A tạo note với fixture updated_at cũ; cập nhật content và cố gửi updated_at cũ. | Content đổi, created_at không đổi khi không yêu cầu sửa, NEW.updated_at do trigger đặt theo thời gian DB và lớn hơn fixture cũ; owner vẫn A. Không đòi hai NOW() khác nhau trong cùng transaction. |
 

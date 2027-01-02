@@ -37,19 +37,9 @@ void main() {
     }
   });
 
-  testWidgets('04 displays the four note types', (tester) async {
-    await openLibrary(tester, repo, [
-      sample(1, type: 'quote'),
-      sample(2),
-      sample(3, type: 'formula'),
-      sample(4, type: 'problem'),
-    ]);
-    for (final icon in [
-      Icons.format_quote,
-      Icons.description_outlined,
-      Icons.functions,
-      Icons.quiz_outlined,
-    ]) {
+  testWidgets('04 displays each note type', (tester) async {
+    await openLibrary(tester, repo, [sample(1, type: 'quote'), sample(2)]);
+    for (final icon in [Icons.format_quote, Icons.description_outlined]) {
       expect(find.byIcon(icon), findsOneWidget);
     }
   });
@@ -75,21 +65,6 @@ void main() {
     expect(find.text('Trang iv'), findsOneWidget);
     expect(find.text('Ngày lưu 27/12/2026'), findsOneWidget);
   });
-
-  for (final answer in ['x = 3', null]) {
-    testWidgets('06 problem answer $answer', (tester) async {
-      final note = sample(1, type: 'problem', answer: answer);
-      repo.detail = (_) async => note;
-      await openLibrary(tester, repo, [note]);
-      await tester.tap(find.text(note.content));
-      await tester.pumpAndSettle();
-      expect(
-        find.text('Đáp án'),
-        answer == null ? findsNothing : findsOneWidget,
-      );
-      if (answer != null) expect(find.text(answer), findsOneWidget);
-    });
-  }
 
   testWidgets('07 retries the first page', (tester) async {
     await openLibrary(tester, repo);

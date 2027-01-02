@@ -40,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Sổ Câu Hay')),
+    appBar: AppBar(title: const Text('KeepLine')),
     body: Center(
       child: FilledButton(
         onPressed: _busy ? null : _signIn,

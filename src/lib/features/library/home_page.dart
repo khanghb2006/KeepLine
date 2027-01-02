@@ -25,7 +25,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text('Sổ Câu Hay'),
+      title: const Text('KeepLine'),
       actions: [
         if (onSignOut != null)
           IconButton(
@@ -156,12 +156,11 @@ class _LibraryState extends State<_Library> {
                   final note = rows[index];
                   return ListTile(
                     key: ValueKey(note.id),
-                    leading: Icon(switch (note.type) {
-                      'quote' => Icons.format_quote,
-                      'formula' => Icons.functions,
-                      'problem' => Icons.quiz_outlined,
-                      _ => Icons.description_outlined,
-                    }),
+                    leading: Icon(
+                      note.type == 'quote'
+                          ? Icons.format_quote
+                          : Icons.description_outlined,
+                    ),
                     title: Text(
                       note.preview,
                       maxLines: 3,

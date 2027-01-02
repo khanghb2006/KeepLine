@@ -6,12 +6,12 @@
 - **Tài liệu:** https://pub.dev/packages/image_picker
 - **Spec:**
   - FAB trên Home mở bottom sheet: "Chụp ảnh", "Chọn từ thư viện".
-  - `ImagePicker.pickImage(source, maxWidth: 2048, maxHeight: 2048, imageQuality: 90)`; trả path hoặc `null` nếu huỷ. Giới hạn 2048 px đủ cho OCR và giữ ảnh nhẹ khi gửi AI.
-  - Sau khi có ảnh: màn xem ảnh với 3 nút **Lấy chữ**, **Đọc công thức**, **Giải đề**. Ticket này để placeholder, lần lượt được nối ở KL-07, KL-17, KL-19.
+  - `ImagePicker.pickImage(source, maxWidth: 2048, maxHeight: 2048, imageQuality: 90)`; trả path hoặc `null` nếu huỷ. Giới hạn 2048 px đủ cho OCR.
+  - Sau khi có ảnh: màn xem ảnh với nút **Lấy chữ**, được nối ở KL-07.
   - iOS: thêm `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`. Android: không tự khai báo quyền `CAMERA` (image_picker không cần).
   - Từ chối quyền / lỗi camera → SnackBar, không crash.
 - **Pipeline:** Home → bottom sheet → `pickImage` → `PhotoActionPage(path)`.
-- **Test:** thủ công: chụp OK, chọn thư viện OK, huỷ không lỗi. Widget test: bấm FAB thấy 2 lựa chọn; `PhotoActionPage` có đủ 3 nút.
+- **Test:** thủ công: chụp OK, chọn thư viện OK, huỷ không lỗi. Widget test: bấm FAB thấy 2 lựa chọn; `PhotoActionPage` có nút Lấy chữ.
 - **Code tại:** `src/lib/features/capture/capture_sheet.dart`, `photo_action_page.dart`, `src/ios/Runner/Info.plist`.
 - **Branch & PR:** làm trên branch `KL-05` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-05.md`
@@ -33,4 +33,4 @@
 
 ---
 
-**Cập nhật 02/01/2027:** KL-05 đã xong; hai nút "Đọc công thức" và "Giải đề" được gỡ ở KL-09. KL-06 chờ merge; KL-12 sẽ mở rộng `search_notes` để tìm cả câu chung.
+**Cập nhật 02/01/2027:** KL-05 đã xong. KL-06 chờ merge; KL-12 sẽ mở rộng `search_notes` để tìm cả câu chung.

@@ -1,11 +1,11 @@
 # Ngày 16 — Hoàn thiện và phát hành
 
-## KL-31 (A) Sửa lỗi sau thử, đổi tên app
+## KL-31 (A) Sửa lỗi sau thử, icon app
 
 - **Cần có:** KL-29.
 - **Spec:**
   - Sửa các lỗi chặn người thử ở KL-29.
-  - Tên **KeepLine** ở tiêu đề app, màn đăng nhập, Home, `android:label`, icon; sửa test liên quan.
+  - Icon app KeepLine (tên đã đổi).
   - Màn trống và lỗi mạng đều có lối đi tiếp.
 - **Pipeline:** danh sách lỗi → sửa → chạy lại checklist.
 - **Test:** toàn bộ test, `flutter analyze` sạch.
