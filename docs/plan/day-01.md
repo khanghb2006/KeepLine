@@ -4,7 +4,7 @@
 
 Xem [report/KL-01.md](../report/KL-01.md). Còn nợ: chạy `flutter run` trên emulator/máy Android (làm trước KL-03).
 
-## KL-02 (B) Supabase: bảng và phân quyền
+## KL-02 (B) Supabase: bảng và phân quyền — ✅ XONG
 
 - **Cần có:** tài khoản Supabase; Supabase CLI + Docker Desktop (để chạy và test trên máy).
 - **Tài liệu:** https://supabase.com/docs/guides/local-development · https://supabase.com/docs/guides/database/postgres/row-level-security · https://supabase.com/docs/guides/local-development/testing/overview

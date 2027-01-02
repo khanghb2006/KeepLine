@@ -1,6 +1,6 @@
 # Ngày 3 — Ảnh và tìm kiếm
 
-## KL-05 (A) Chụp / chọn ảnh + chọn tác vụ
+## KL-05 (A) Chụp / chọn ảnh + chọn tác vụ — ✅ XONG
 
 - **Cần có:** KL-01; máy hoặc emulator Android.
 - **Tài liệu:** https://pub.dev/packages/image_picker
@@ -30,3 +30,7 @@
 - **Code tại:** `supabase/migrations/`, `supabase/tests/search_test.sql`, `src/lib/db/notes_repo.dart`.
 - **Branch & PR:** làm trên branch `KL-06` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
 - **Report:** `docs/report/KL-06.md`
+
+---
+
+**Cập nhật 02/01/2027:** KL-05 đã xong; hai nút "Đọc công thức" và "Giải đề" được gỡ ở KL-09. KL-06 chờ merge; KL-12 sẽ mở rộng `search_notes` để tìm cả câu chung.

@@ -1,33 +1,31 @@
-# Ngày 9 — Công thức và trợ lý
+# Ngày 9 — Xuất ảnh và đề mỗi ngày
 
-## KL-17 (A) Đọc công thức từ ảnh
+## KL-17 (A) Xuất PNG/JPG và chia sẻ
 
-- **Cần có:** KL-15, KL-14, KL-13.
-- **Tài liệu:** https://ai.google.dev/gemini-api/docs/image-understanding
+- **Cần có:** KL-15.
+- **Tài liệu:** https://pub.dev/packages/share_plus
 - **Spec:**
-  - Nút **Đọc công thức**: gửi ảnh với system prompt (trong Edge Function, `task: 'transcribe'`) yêu cầu: chép lại đúng nội dung trong ảnh thành Markdown; công thức dùng `$…$` / `$$…$$`; hoá học viết bằng LaTeX thường (không `\ce{}`); không giải, không thêm lời dẫn; chỗ không đọc được ghi `[?]`.
-  - Đang chạy: spinner + nút Huỷ (bỏ qua kết quả về muộn).
-  - Kết quả mở ở `EditContentPage` có tab **Xem trước** (`RichContent`) và **Sửa**, ảnh gốc để đối chiếu.
-  - Lưu `type = formula` qua form KL-13.
-  - Lỗi → thông báo theo loại lỗi của `LlmClient` + nút Thử lại; hết lượt → hộp thoại nâng cấp.
-- **Pipeline:** ảnh → `LlmClient` → Markdown → xem trước/sửa → `NoteDraft` → lưu.
-- **Test:** widget test với `LlmClient` giả: kết quả hiện ở xem trước; lỗi `quota`, `busy` hiện đúng thông báo; Huỷ không chuyển màn. Thủ công: 3 ảnh (toán in, hoá, chữ viết tay trên bảng), dán kết quả vào report.
-- **Code tại:** `src/lib/features/ai/transcribe.dart`, `src/lib/features/editor/edit_content_page.dart`.
-- **Branch & PR:** làm trên branch `KL-17` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+  - Dựng đúng kích thước đích từ cùng `QuoteDesign`, không kèm thanh công cụ.
+  - PNG và JPG; xem dung lượng; **Lưu vào máy** hoặc **Chia sẻ**.
+  - Bỏ siêu dữ liệu vị trí của ảnh nền. Lỗi hoặc thiếu dung lượng thì không để tệp dở, giữ thiết kế.
+- **Pipeline:** `QuoteDesign` → dựng ảnh → file tạm → lưu / share.
+- **Test:** unit: kích thước tệp đúng 3 tỉ lệ. Widget: lỗi ghi file hiện thông báo và cho thử lại. Thủ công: mở tệp trên máy thật và 2 app đích.
+- **Code tại:** `src/lib/features/studio/export.dart`, `tests/studio/`.
+- **Branch & PR:** làm trên branch `KL-17` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-17.md`
 
-## KL-18 (B) Chat với trợ lý
+## KL-18 (B) Thử thách mỗi ngày (máy chủ)
 
-- **Cần có:** KL-15, KL-14, KL-16.
-- **Tài liệu:** https://ai.google.dev/gemini-api/docs/text-generation
+- **Cần có:** KL-12, KL-14.
+- **Tài liệu:** https://supabase.com/docs/guides/database/functions · https://supabase.com/docs/guides/cron
 - **Spec:**
-  - Nút **Hỏi trợ lý** ở màn chi tiết → chat gắn với ghi chú. Ở luồng lấy chữ: lưu trước rồi hỏi.
-  - App chỉ gửi `{task:'chat', noteId, question}`. Function tự đọc ghi chú và lịch sử **bằng quyền của người dùng** (RLS), đặt ghi chú trong thẻ `<note>` (là dữ liệu, không phải lệnh), trả lời bằng tiếng Việt, công thức dùng `$…$`.
-  - Gửi tối đa 20 tin gần nhất. `// ponytail: cắt cứng 20 tin, tóm tắt lịch sử khi cần`.
-  - Function chỉ lưu câu hỏi và trả lời khi Gemini trả lời thành công.
-  - Trả lời dựng bằng `RichContent`; đang chờ thì khoá nút gửi; có "Xoá cuộc trò chuyện".
-- **Pipeline:** câu hỏi → function → ghi chú + lịch sử → Gemini → lưu 2 message → app cập nhật.
-- **Test:** (Deno) request có ghi chú và lịch sử đúng thứ tự; `noteId` của người khác bị từ chối và không tốn lượt; Gemini lỗi → không lưu, hoàn lượt. Widget: lỗi thì câu hỏi còn trong ô nhập.
-- **Code tại:** `src/lib/features/ai/chat_page.dart`, `supabase/functions/ai/`.
-- **Branch & PR:** làm trên branch `KL-18` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+  - Bảng `daily_pool`, `user_daily_quotes`, `user_topics`, `hidden_quotes`; vị trí khuyết và từ nhiễu do biên tập chọn sẵn (thêm vào lô nhập).
+  - RPC `get_daily_challenge()`, `submit_daily_guess(challenge_id, attempt_id, answers)`, `reveal_daily_quote(challenge_id)`.
+  - Luật chơi, chấm điểm, chọn câu theo PLAN. Khoá dòng khi ghi; `attempt_id` gửi lại không trừ lượt hai lần.
+  - Đang chơi không trả nguyên văn. Câu bị gỡ thì cấp đề thay thế, mỗi ngày chỉ tính điểm một lần.
+  - Kho hết câu phù hợp → nới chủ đề rồi nới chống lặp; vẫn hết thì trả trạng thái "chưa có câu".
+- **Pipeline:** cron chuẩn bị `daily_pool` → app gọi RPC → máy chủ chấm.
+- **Test:** pgTAP: mỗi ngày một đề; đúng lần 1/2/3 và có gợi ý ra đúng điểm; hết lượt 0 điểm; gửi lại cùng `attempt_id`; ranh giới 23:59/00:01 giờ Việt Nam; A không đọc được lượt của B; câu riêng và câu ẩn không được chọn.
+- **Code tại:** `supabase/migrations/`, `supabase/tests/daily_test.sql`.
+- **Branch & PR:** làm trên branch `KL-18` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-18.md`
