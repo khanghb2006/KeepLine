@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ocr/ocr_service.dart';
+import '../select/select_page.dart';
 
 /// Shows a picked photo and what can be done with it.
 class PhotoActionPage extends StatefulWidget {
@@ -40,7 +41,7 @@ class _PhotoActionPageState extends State<PhotoActionPage> {
     } else if (lines.isEmpty) {
       _showMessage('Không thấy chữ trong ảnh');
     } else {
-      _showLines(lines);
+      await _selectLines(lines);
     }
   }
 
@@ -48,16 +49,17 @@ class _PhotoActionPageState extends State<PhotoActionPage> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
 
-  // Temporary view of the result; KL-09 replaces it with line selection.
-  void _showLines(List<OcrLine> lines) => showModalBottomSheet<void>(
-    context: context,
-    builder: (_) => SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [for (final line in lines) Text(line.text)],
+  Future<void> _selectLines(List<OcrLine> lines) async {
+    final selected = await Navigator.push(
+      context,
+      MaterialPageRoute<List<OcrLine>>(
+        builder: (_) => SelectPage(path: widget.path, lines: lines),
       ),
-    ),
-  );
+    );
+    if (selected == null || !mounted) return;
+    // Temporary; KL-11 opens the editor with these lines instead.
+    _showMessage('Đã chọn ${selected.length} dòng');
+  }
 
   @override
   Widget build(BuildContext context) {
