@@ -1,33 +1,34 @@
-# Ngày 7 — Lưu trọn luồng
+# Ngày 7 — Lưu câu và khám phá kho
 
-## KL-13 (A) Form nguồn + lưu trọn luồng (kèm ảnh)
+> Lô câu đầu tiên phải có trước KL-14; cả nhóm chuẩn bị từ sớm.
 
-- **Cần có:** KL-11, KL-10, KL-04.
-- **Tài liệu:** https://supabase.com/docs/guides/storage · https://supabase.com/docs/guides/storage/security/access-control
+## KL-13 (A) Nhập / dán, nguồn, lưu trọn luồng
+
+- **Cần có:** KL-11, KL-10, KL-12.
+- **Tài liệu:** https://supabase.com/docs/guides/database/functions
 - **Spec:**
-  - Bucket riêng tư `notes`, đường dẫn `<user_id>/<uuid>.jpg`; policy: mỗi người chỉ đọc/ghi thư mục của mình; giới hạn 2 MB mỗi file.
-  - Ảnh đã thu nhỏ ở KL-05 (2048 px) được tải lên khi lưu.
-  - Form: tiêu đề, sách (gợi ý từ sách đã lưu), tác giả, trang, `TagPicker`; không bắt buộc. Nút "Quét ISBN" để tắt (KL-21).
-  - Nhận `NoteDraft{type, content, answer?, imagePath?}`, dùng chung cho chữ, công thức, giải đề.
-  - "Lưu" gọi một hàm SQL `save_note` (sách + ghi chú + tag trong một transaction). Lỗi thì xoá ảnh vừa tải lên và giữ nguyên form.
-- **Pipeline:** ảnh → Storage → `rpc('save_note')` → Home, SnackBar "Đã lưu".
-- **Test:** pgTAP: lỗi giữa chừng không để lại dữ liệu; 2 ghi chú cùng sách → 1 dòng `books`; B không đọc được ảnh của A. Integration: cả luồng với ảnh mẫu.
-- **Code tại:** `src/lib/features/editor/save_form_page.dart`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`, `src/integration_test/full_flow_test.dart`.
-- **Branch & PR:** làm trên branch `KL-13` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+  - Nút **+** trên Home: **Chụp ảnh**, **Chọn từ thư viện**, **Nhập tay**, **Dán** (clipboard).
+  - Form: tiêu đề, sách (gợi ý từ sách đã lưu), tác giả, trang, cảm nghĩ, `TagPicker`; không bắt buộc.
+  - Trước khi lưu, đối chiếu kho bằng bản chuẩn hoá (giữ dấu). Trùng thì cho xem hai bản và chọn **Lưu theo kho** hoặc **Giữ bản riêng**.
+  - Mặc định lưu riêng. **Không lưu ảnh** (`image_path` để trống).
+  - **Thêm vào ghi chú cũ:** chỉ với bản lưu có chữ riêng; nối vào cuối, cách một dòng trống. Câu chung thì thêm vào `personal_comment`.
+  - "Lưu" gọi một hàm SQL `save_note` (sách + ghi chú + tag trong một transaction). Lỗi thì giữ nguyên form.
+- **Pipeline:** chữ → `find_matching_quote` → (chọn) → `save_note` hoặc `save_quote` → SnackBar "Đã lưu".
+- **Test:** pgTAP: lỗi giữa chừng không để lại dữ liệu; 2 ghi chú cùng sách → 1 dòng `books`; "ma" và "má" không bị coi là trùng. Widget: trùng thì hiện hai lựa chọn; thêm vào ghi chú cũ giữ nội dung cũ. Integration: cả luồng với ảnh mẫu.
+- **Code tại:** `src/lib/features/editor/save_form_page.dart`, `src/lib/features/capture/`, `src/lib/db/notes_repo.dart`, `supabase/migrations/`, `src/integration_test/full_flow_test.dart`.
+- **Branch & PR:** làm trên branch `KL-13` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-13.md`
 
-## KL-14 (B) Hiển thị Markdown + LaTeX
+## KL-14 (B) Nhập kho mẫu + màn Khám phá
 
-- **Cần có:** KL-04.
-- **Tài liệu:** https://pub.dev/packages/gpt_markdown · https://pub.dev/packages/flutter_math_fork
+- **Cần có:** KL-12; lô câu đã có nguồn và quyền sử dụng.
+- **Tài liệu:** https://supabase.com/docs/guides/database/functions
 - **Spec:**
-  - **Làm đầu tiên:** `flutter pub add gpt_markdown`, build APK debug trên Flutter 3.50 và dựng thử 1 công thức. Không được thì thử `flutter_math_fork` + tự tách `$…$`; ghi kết quả vào report.
-  - Widget `RichContent(String markdown)`: chữ thường, `$…$`, `$$…$$`.
-  - LaTeX lỗi → hiện mã nguồn thô, không crash, không màn đỏ.
-  - Công thức dài cuộn ngang được.
-  - Dùng ở màn chi tiết (nội dung và đáp án). Danh sách vẫn để text thường.
-- **Pipeline:** `content` → `RichContent` → màn hình.
-- **Test (`tests/render/rich_content_test.dart`):** dựng được phân số, căn, tích phân, chỉ số hoá học (`H_2SO_4`), mũi tên phản ứng có điều kiện (`\xrightarrow{t^\circ}`); LaTeX thiếu ngoặc không ném lỗi; text có ký hiệu `$` đơn lẻ vẫn hiện.
-- **Code tại:** `src/lib/features/render/rich_content.dart`, `src/lib/features/library/note_detail_page.dart`.
-- **Branch & PR:** làm trên branch `KL-14` (tạo từ `main`); xong thì mở PR vào `main` để duyệt.
+  - Script nhập lô từ CSV (chạy bằng quyền quản trị, ngoài app): mã lô, báo số dòng hợp lệ / trùng / thiếu nguồn; chạy lại cùng lô không tạo trùng.
+  - Dòng thiếu nguồn hoặc quyền thì không phát hành.
+  - Màn **Khám phá**: danh sách câu đã phát hành, phân trang 30, lọc theo chủ đề; nút **Lưu**; câu đã lưu có dấu.
+- **Pipeline:** CSV → script → `quotes`; app → truy vấn kho → `save_quote`.
+- **Test:** script: nhập lại cùng lô không đổi số dòng; dòng thiếu nguồn bị báo. Widget: lưu xong hiện "Đã lưu"; kho rỗng và lỗi mạng có thông báo.
+- **Code tại:** `supabase/seed/`, `src/lib/features/catalog/`, `tests/catalog/`.
+- **Branch & PR:** làm trên branch `KL-14` (tạo từ `main`); xong thì mở PR vào `main`.
 - **Report:** `docs/report/KL-14.md`

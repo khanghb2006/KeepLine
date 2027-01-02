@@ -2,20 +2,47 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../db/note.dart';
 import '../../db/notes_repo.dart';
+import '../capture/capture_sheet.dart';
 import '../search/search_bar.dart';
 import 'note_detail_page.dart';
 
 /// Shows the library for a single account.
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.repository});
+  const HomePage({
+    super.key,
+    required this.repository,
+    this.onSignOut,
+    this.pick = pickPhoto,
+  });
 
   final NoteRepository repository;
 
+  /// Shows the sign-out button when given.
+  final VoidCallback? onSignOut;
+
+  /// Replaced by a fake in tests.
+  final PickPhoto pick;
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Sổ Câu Hay')),
+    appBar: AppBar(
+      title: const Text('KeepLine'),
+      actions: [
+        if (onSignOut != null)
+          IconButton(
+            tooltip: 'Đăng xuất',
+            icon: const Icon(Icons.logout),
+            onPressed: onSignOut,
+          ),
+      ],
+    ),
     body: SafeArea(
       child: _Library(key: ObjectKey(repository), repository: repository),
+    ),
+    floatingActionButton: FloatingActionButton(
+      tooltip: 'Thêm ảnh',
+      onPressed: () => startCapture(context, pick: pick),
+      child: const Icon(Icons.add),
     ),
   );
 }
@@ -135,12 +162,11 @@ class _LibraryState extends State<_Library> {
                   final note = rows[index];
                   return ListTile(
                     key: ValueKey(note.id),
-                    leading: Icon(switch (note.type) {
-                      'quote' => Icons.format_quote,
-                      'formula' => Icons.functions,
-                      'problem' => Icons.quiz_outlined,
-                      _ => Icons.description_outlined,
-                    }),
+                    leading: Icon(
+                      note.type == 'quote'
+                          ? Icons.format_quote
+                          : Icons.description_outlined,
+                    ),
                     title: Text(
                       note.preview,
                       maxLines: 3,

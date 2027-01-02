@@ -1,6 +1,6 @@
-# Sổ Câu Hay (QuoteShelf)
+# KeepLine
 
-App Android: chụp ảnh → lấy chữ, đọc công thức hoặc giải đề bằng AI → lưu, tìm và dùng lại.
+App Android: đoán câu mỗi ngày, lưu câu hay kèm nguồn, dịch Việt ↔ Anh và tạo bài đăng.
 Flutter + Supabase + Gemini. **Người mới (hoặc agent) đọc file này trước.**
 
 ## 1. Đọc theo thứ tự
@@ -32,7 +32,7 @@ flutter pub get
 flutter run --dart-define-from-file=../.env
 ```
 
-Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env` (từ KL-15).
+Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env` (từ KL-20).
 
 ## 4. Làm một ticket
 1. `git switch main; git pull`, rồi `git switch -c KL-xx`.
@@ -41,7 +41,9 @@ Không gửi khoá qua Git. API key Gemini để trong `supabase/functions/.env`
    - Viết `docs/spec/KL-xx.md` → người làm ticket duyệt → code.
    - Viết test case vào `docs/test/KL-xx/` → duyệt → viết test.
    - Viết `docs/report/KL-xx.md`.
-4. Commit `KL-xx : <tên>`, push, mở pull request. Người còn lại xem rồi merge.
+4. Commit `KL-xx : <tên>`, push, mở pull request. CI xanh thì merge được, không bắt buộc người còn lại duyệt.
+
+CI ([ci.yml](.github/workflows/ci.yml)) chạy trên mọi PR vào `main`: job `flutter` (analyze, test, build APK debug — tải được ở trang lượt chạy) và job `database` (migrations, test RLS).
 
 Agent khác Claude Code: đọc `AGENTS.md` và `.claude/skills/ticket/SKILL.md`.
 

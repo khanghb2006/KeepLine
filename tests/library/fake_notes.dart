@@ -7,18 +7,11 @@ import 'package:quoteshelf/db/note.dart';
 import 'package:quoteshelf/db/notes_repo.dart';
 import 'package:quoteshelf/features/library/home_page.dart';
 
-Note sample(
-  int id, {
-  String type = 'note',
-  String? title,
-  String? answer,
-  Book? book,
-}) => Note(
+Note sample(int id, {String type = 'note', String? title, Book? book}) => Note(
   id: 'id-$id',
   type: type,
   title: title,
   content: 'Nội dung $id',
-  answer: answer,
   book: book,
   page: 'iv',
   createdAt: DateTime(2026, 12, 27),
